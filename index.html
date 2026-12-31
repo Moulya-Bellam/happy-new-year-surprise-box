@@ -123,6 +123,17 @@
   .letter p{line-height:1.7;margin:0 0 12px;font-size:1.02rem}
   .letter .sig{font-family:"Caveat",cursive;font-size:1.7rem;color:#a03a54;text-align:right;margin:4px 0 0}
   .letter .dear{font-family:"Caveat",cursive;font-size:1.5rem;color:#a03a54;margin-bottom:6px}
+  /* special dedication — for Ram */
+  .ram-card{max-width:640px;margin:30px auto 0;text-align:center;position:relative;border-radius:22px;padding:34px 24px 28px;background:radial-gradient(420px 220px at 50% -10%,rgba(242,193,78,.28),rgba(242,193,78,0) 65%),linear-gradient(165deg,#1d2763,#10173d 75%);border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(242,193,78,.14),0 28px 56px rgba(0,0,0,.55),0 0 44px rgba(242,193,78,.22);overflow:hidden}
+  .ram-card::before{content:"✦ ✧ ✦ ✧ ✦";position:absolute;top:12px;left:0;right:0;color:rgba(255,233,168,.55);font-size:.8rem;letter-spacing:.5em}
+  .ram-kicker{font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);margin:6px 0 2px;font-weight:600}
+  .ram-name{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(3.4rem,13vw,5.6rem);line-height:1.05;margin:2px 0 4px;background:linear-gradient(100deg,#fff 15%,var(--gold2) 40%,var(--gold) 58%,#fff 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite;filter:drop-shadow(0 4px 20px rgba(242,193,78,.35))}
+  .ram-star{font-size:1.5rem;color:var(--gold2);text-shadow:0 0 16px rgba(242,193,78,.8)}
+  .ram-card p{color:var(--muted);line-height:1.65;max-width:480px;margin:10px auto 0}
+  .ram-card p b{color:var(--ink)}
+  .ram-sig{font-family:"Caveat",cursive;font-size:1.55rem;color:var(--gold2);margin:14px 0 18px}
+  .ram-done{display:none;margin:14px 0 0;font-family:"Caveat",cursive;font-size:1.4rem;color:var(--gold2)}
+  .ram-done.show{display:block;animation:rise .6s ease both}
   /* wish tiles */
   .sec-title{font-family:"Playfair Display",serif;text-align:center;font-size:1.6rem;color:#fff;margin:48px 0 6px}
   .sec-sub{text-align:center;color:var(--muted);margin:0 auto 18px;max-width:500px;line-height:1.55}
@@ -321,13 +332,25 @@
       <p class="sig">— With love &amp; best wishes, Moulya Bellam</p>
     </div>
 
+    <div class="ram-card" id="ram-card">
+      <p class="ram-kicker">One wish in this box has a name on it</p>
+      <div class="ram-star" aria-hidden="true">★</div>
+      <div class="ram-name">Ram</div>
+      <p>Some people change the direction of a year — with their trust, their guidance, and the chances they give. <b>Ram, thank you</b> for believing in me, for the opportunities and the encouragement that made 2026 a year of growth.</p>
+      <p>For 2027, I wish you and your family strong health, proud milestones, and success that shines as brightly as the chances you've given others. May this be your most golden year yet. 🌟</p>
+      <p class="ram-sig">— With gratitude, Moulya</p>
+      <button class="btn rose big" id="ram-lantern-btn">🏮 Release a Golden Lantern for Ram</button>
+      <p class="ram-done" id="ram-done">🏮 Ram's lantern is rising — carrying this wish into 2027. ✨</p>
+    </div>
+
     <div class="journey" id="journey">
       <h4>🗺️ Your Celebration Journey</h4>
-      <p class="j-note">This box holds more than one surprise. Complete all seven stops on the journey below and the sky itself will celebrate you.</p>
+      <p class="j-note">This box holds more than one surprise. Complete all eight stops on the journey below and the sky itself will celebrate you.</p>
       <div class="j-bar"><div class="j-fill" id="j-fill"></div></div>
-      <p class="j-count" id="j-count">0 of 7 surprises discovered</p>
+      <p class="j-count" id="j-count">0 of 8 surprises discovered</p>
       <ul class="j-list">
         <li data-j="open"><span class="dot">✓</span>Open the surprise box</li>
+        <li data-j="ram"><span class="dot">✓</span>Release the golden lantern for Ram</li>
         <li data-j="tiles"><span class="dot">✓</span>Unwrap all four wishes</li>
         <li data-j="fortune"><span class="dot">✓</span>Draw your 2027 fortune</li>
         <li data-j="ticket"><span class="dot">✓</span>Scratch the Golden Ticket</li>
@@ -795,7 +818,7 @@
   }
 
   /* celebration journey tracker */
-  var jDone={}, jTotal=7, jFill=document.getElementById("j-fill"), jCount=document.getElementById("j-count"), jMsg=document.getElementById("j-done-msg"), jCelebrated=false;
+  var jDone={}, jTotal=8, jFill=document.getElementById("j-fill"), jCount=document.getElementById("j-count"), jMsg=document.getElementById("j-done-msg"), jCelebrated=false;
   function markDone(key){
     if(jDone[key]) return; jDone[key]=true;
     var li=document.querySelector('.j-list li[data-j="'+key+'"]');
@@ -816,6 +839,22 @@
   }); }
   document.getElementById("orb").addEventListener("click",function(){ markDone("fortune"); });
   document.getElementById("fortune-btn").addEventListener("click",function(){ markDone("fortune"); });
+
+  /* special dedication — golden lantern for Ram */
+  var ramDone=document.getElementById("ram-done"), ramSent=false;
+  document.getElementById("ram-lantern-btn").addEventListener("click",function(){
+    releaseLantern(true,"★ For Ram, with gratitude");
+    burst(innerWidth/2, Math.round(innerHeight*0.32)); ensureLoop();
+    show(2);
+    if(!ramSent){
+      ramSent=true;
+      var chip=document.createElement("span"); chip.className="wish-chip"; chip.textContent="🏮 For Ram — health, success & a golden 2027, with gratitude from Moulya";
+      wall.appendChild(chip);
+      wishEmpty.style.display="none";
+    }
+    ramDone.classList.add("show");
+    markDone("ram");
+  });
   document.getElementById("release-wish").addEventListener("click",function(){ if(wall.childElementCount>0) markDone("wish"); });
   for(var hp=0;hp<promiseBtns.length;hp++){ promiseBtns[hp].addEventListener("click",function(){ if(chosenPromises().length>0) markDone("promise"); }); }
 
