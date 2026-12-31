@@ -271,6 +271,39 @@
   .month .face.front b{font-size:1rem}
   .month .face.back{font-size:.82rem;line-height:1.45;padding:10px}
   .months-count{text-align:center;color:var(--gold2);font-weight:600;margin:14px 0 0;min-height:24px}
+  /* aurora ribbons */
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .aurora i{position:absolute;width:120vw;height:36vh;left:-10vw;border-radius:50%;filter:blur(64px);opacity:.26;mix-blend-mode:screen;animation:auroraMove 15s ease-in-out infinite alternate}
+  .aurora i:nth-child(1){top:-8vh;background:linear-gradient(90deg,#2ec4b6,#7b5ea7); }
+  .aurora i:nth-child(2){top:6vh;background:linear-gradient(90deg,#e94560,#f2c14e);opacity:.16;animation-delay:-6s;animation-duration:19s}
+  .aurora i:nth-child(3){top:-14vh;background:linear-gradient(90deg,#3a86ff,#2ec4b6);opacity:.18;animation-delay:-3s}
+  @keyframes auroraMove{from{transform:translateX(-4%) skewX(-8deg) translateY(0)}to{transform:translateX(5%) skewX(7deg) translateY(22px)}}
+  /* ram constellation */
+  .ram-const{margin:20px auto 0;max-width:520px;position:relative;z-index:2}
+  .ram-const canvas{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(242,193,78,.45);background:radial-gradient(400px 180px at 50% 0%,#232c6e,#0a0f2e 75%);box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+  .ram-const-note{color:var(--muted);font-size:.94rem;line-height:1.55;margin:10px 0 12px}
+  /* firework studio + shared option buttons */
+  .opt-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+  .swatch{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer;padding:0;min-height:46px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .swatch.on{border-color:#fff;transform:scale(1.14);box-shadow:0 0 0 4px rgba(255,233,168,.35),0 8px 20px rgba(0,0,0,.4)}
+  .opt-btn{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.25);color:var(--ink);border-radius:999px;padding:10px 17px;font-family:inherit;font-size:.93rem;font-weight:600;cursor:pointer}
+  .opt-btn.on{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#43300a;border-color:var(--gold);box-shadow:0 8px 22px rgba(242,193,78,.35)}
+  .studio-status,.const-status,.vision-status{text-align:center;color:var(--muted);min-height:22px;margin:12px 0 0;line-height:1.55}
+  .studio-status b,.const-status b{color:var(--gold2)}
+  /* constellation */
+  .const-wrap{max-width:640px;margin:0 auto}
+  #wish-const{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--gold);background:radial-gradient(500px 240px at 50% -10%,#232c6e,#080d28 78%);cursor:crosshair;touch-action:manipulation;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+  /* vision board */
+  .vision-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:640px){.vision-grid{grid-template-columns:repeat(2,1fr)}}
+  .vision-tile{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);color:var(--ink);border-radius:16px;padding:16px 8px 13px;font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center}
+  .vision-tile .vi{font-size:1.6rem}
+  .vision-tile.on{background:linear-gradient(160deg,rgba(242,193,78,.32),rgba(233,69,96,.20));border-color:var(--gold);box-shadow:0 10px 24px rgba(242,193,78,.25)}
+  .vision-preview{max-width:520px;margin:18px auto 0;border-radius:18px;border:1px dashed rgba(242,193,78,.55);padding:20px 18px;text-align:center;background:rgba(7,11,36,.5)}
+  .vision-preview h4{font-family:"Playfair Display",serif;color:#fff;margin:0 0 4px;font-size:1.2rem}
+  .vision-preview p{color:var(--muted);margin:0;line-height:1.6}
+  .vision-preview .vchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .vision-preview .vchip{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#43300a;font-weight:700;border-radius:999px;padding:7px 14px;font-size:.9rem}
   /* finale */
   .finale{text-align:center;margin-top:52px;background:linear-gradient(160deg,rgba(233,69,96,.14),rgba(242,193,78,.10));border:1px solid var(--line);border-radius:22px;padding:32px 20px}
   .finale h3{font-family:"Playfair Display",serif;color:#fff;font-size:1.7rem;margin:0 0 8px}
@@ -285,13 +318,14 @@
     .orbit{width:240px;height:240px}
   }
   @media (prefers-reduced-motion: reduce){
-    .gift,.fortune .orb,.tap-hint,.rays,.orbit,.moon::before,.ram-crown,.ram-name .rl,.ram-seal,.ram-card::before{animation:none}
+    .gift,.fortune .orb,.tap-hint,.rays,.orbit,.moon::before,.ram-crown,.ram-name .rl,.ram-seal,.ram-card::before,.aurora i{animation:none}
     .tile-in{transition:none}
   }
 </style>
 </head>
 <body>
 <div class="nebula" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="stars" id="stars" aria-hidden="true"></div>
 <div class="moon" aria-hidden="true"></div>
 <div id="lanterns" aria-hidden="true"></div>
@@ -319,7 +353,7 @@
   <section class="stage">
     <p class="hand">psst… something is waiting for you</p>
     <h1 class="pre">A Surprise, <span class="shine">Wrapped for Midnight</span></h1>
-    <p class="sub">This box was wrapped with a whole year of hopes, gratitude and good wishes, saved for the stroke of midnight — but you found it early, so go ahead and peek. It only opens for someone curious enough to tap it.</p>
+    <p class="sub">This box was wrapped with a whole year of hopes and good wishes, saved for the stroke of midnight — but you found it early, so go ahead and peek. It only opens for someone curious enough to tap it.</p>
     <p class="rotator">Inside this box: a year full of <b id="rot-word">Health</b></p>
 
     <div class="box-zone" id="box-zone">
@@ -360,7 +394,7 @@
 
     <div class="letter">
       <p class="dear">Dear friend,</p>
-      <p>Thank you for being part of my 2026 — for every lesson, laugh, challenge and small win along the way. Tonight we close that chapter with gratitude and open a brand-new one with hope.</p>
+      <p>Tonight we close one chapter and open a brand-new one with hope — for every lesson, laugh, challenge and small win along the way, here's to even more in the year ahead.</p>
       <p>In 2027, I wish you health that keeps up with your dreams, work that makes you proud, people who cheer the loudest for you, and at least one moment so happy it feels like fireworks.</p>
       <p>Here's to new beginnings, brave plans and beautiful surprises — starting with this little box. 🥂</p>
       <p class="sig">— With love &amp; best wishes, Moulya Bellam</p>
@@ -383,15 +417,20 @@
       <button class="ram-name" id="ram-name-btn" aria-label="Celebrate Ram — tap his name for golden fireworks"><span class="rl">R</span><span class="rl">a</span><span class="rl">m</span></button>
       <div class="ram-flourish" aria-hidden="true">★ ★ ★</div>
       <p class="ram-title-line">The star this whole celebration is for ✨</p>
-      <p class="ram-body">Some people change the direction of a year — with their trust, their guidance, and the chances they give. <span class="hl">Ram, thank you</span> for believing in me, for the opportunities and the encouragement that made 2026 a year of growth. This page has many wishes, but <b>this one is only yours</b> — no one else's name is written in gold like this.</p>
-      <p class="ram-body">For 2027, I wish you and your family strong health, proud milestones, and success that shines as brightly as the chances you've given others. May this be your most golden year yet. 🌟</p>
+      <p class="ram-body"><span class="hl">Ram, you are a truly special person</span> — and this golden spotlight is made only for you. Every firework, lantern and wish on this page shines a little brighter because your name is here, written in gold where it belongs. This page has many wishes, but <b>this one is only yours</b>.</p>
+      <p class="ram-body">For 2027, these special wishes are just for you: strong health for you and your family, proud milestones, shining success, and happiness in every day. May this be your most golden year yet. 🌟</p>
       <div class="ram-pillars">
         <div class="ram-pillar"><span class="pi" aria-hidden="true">💛</span><b>Health</b><span>Strong, peaceful days for you and your family, all year long.</span></div>
-        <div class="ram-pillar"><span class="pi" aria-hidden="true">🏆</span><b>Success</b><span>Every effort you made for others comes back to you, multiplied.</span></div>
+        <div class="ram-pillar"><span class="pi" aria-hidden="true">🏆</span><b>Success</b><span>Big wins, proud moments, and every dream moving closer in 2027.</span></div>
         <div class="ram-pillar"><span class="pi" aria-hidden="true">🌟</span><b>Happiness</b><span>Proud moments, loud laughter, and a home full of light in 2027.</span></div>
       </div>
-      <div class="ram-seal" aria-hidden="true"><span class="ss">★</span><small>With Deepest Gratitude</small></div>
-      <p class="ram-sig">— With gratitude, always · Moulya</p>
+      <div class="ram-const">
+        <canvas id="ram-const" width="1040" height="360" aria-label="A constellation of golden stars spelling the name RAM"></canvas>
+        <p class="ram-const-note" id="ram-const-note">Ram's name belongs in the stars too — light up his golden constellation. ✨</p>
+        <button class="btn ghost" id="ram-const-btn">✨ Light Ram's Star Name</button>
+      </div>
+      <div class="ram-seal" aria-hidden="true"><span class="ss">★</span><small>For a Special Person</small></div>
+      <p class="ram-sig">— With special wishes, always · Moulya</p>
       <div class="ram-actions">
         <button class="btn rose big" id="ram-lantern-btn">🏮 Release a Golden Lantern for Ram</button>
         <button class="btn big" id="ram-celebrate-btn">🎆 Celebrate Ram — Light the Sky</button>
@@ -403,9 +442,9 @@
 
     <div class="journey" id="journey">
       <h4>🗺️ Your Celebration Journey</h4>
-      <p class="j-note">This box holds more than one surprise. Complete all eight stops on the journey below and the sky itself will celebrate you.</p>
+      <p class="j-note">This box holds more than one surprise. Complete all eleven stops on the journey below and the sky itself will celebrate you.</p>
       <div class="j-bar"><div class="j-fill" id="j-fill"></div></div>
-      <p class="j-count" id="j-count">0 of 8 surprises discovered</p>
+      <p class="j-count" id="j-count">0 of 11 surprises discovered</p>
       <ul class="j-list">
         <li data-j="open"><span class="dot">✓</span>Open the surprise box</li>
         <li data-j="ram"><span class="dot">✓</span>Release the golden lantern for Ram</li>
@@ -415,6 +454,9 @@
         <li data-j="months"><span class="dot">✓</span>Find all 12 monthly blessings</li>
         <li data-j="wish"><span class="dot">✓</span>Release a wish lantern</li>
         <li data-j="promise"><span class="dot">✓</span>Pick a 2027 promise</li>
+        <li data-j="studio"><span class="dot">✓</span>Design your own firework</li>
+        <li data-j="constellation"><span class="dot">✓</span>Complete the Wish Constellation</li>
+        <li data-j="vision"><span class="dot">✓</span>Build your 2027 vision board</li>
       </ul>
       <p class="j-done-msg" id="j-done-msg">🏆 Journey complete! You found every surprise in the box — 2027 is officially yours. 🎆</p>
     </div>
@@ -467,6 +509,64 @@
     <p class="sec-sub">The box hid a blessing for every month of 2027. Tap each month to reveal yours — find all twelve!</p>
     <div class="months" id="months"></div>
     <p class="months-count" id="months-count">0 of 12 blessings found</p>
+
+    <h3 class="sec-title">Design Your Own Firework 🎨🎆</h3>
+    <p class="sec-sub">Now you are the artist of this sky. Pick a color, pick a shape, and launch a firework that is entirely your design.</p>
+    <div class="panel" style="text-align:center">
+      <label style="text-align:center">Choose your color</label>
+      <div class="opt-row" id="fw-colors">
+        <button class="swatch on" data-color="#f2c14e" data-name="Royal Gold" style="background:radial-gradient(circle at 35% 32%,#fff3c4,#f2c14e 60%,#b57f12)" aria-label="Royal Gold"></button>
+        <button class="swatch" data-color="#ff5d7a" data-name="Rose Spark" style="background:radial-gradient(circle at 35% 32%,#ffd9e2,#ff5d7a 60%,#c22447)" aria-label="Rose Spark"></button>
+        <button class="swatch" data-color="#2ec4b6" data-name="Teal Glow" style="background:radial-gradient(circle at 35% 32%,#c9fff6,#2ec4b6 60%,#147d73)" aria-label="Teal Glow"></button>
+        <button class="swatch" data-color="#c77dff" data-name="Violet Dream" style="background:radial-gradient(circle at 35% 32%,#eedcff,#c77dff 60%,#7b5ea7)" aria-label="Violet Dream"></button>
+        <button class="swatch" data-color="#8ecae6" data-name="Sky Shine" style="background:radial-gradient(circle at 35% 32%,#eaf7ff,#8ecae6 60%,#3d7ea6)" aria-label="Sky Shine"></button>
+        <button class="swatch" data-color="rainbow" data-name="Rainbow Celebration" style="background:conic-gradient(#f2c14e,#ff5d7a,#c77dff,#8ecae6,#2ec4b6,#f2c14e)" aria-label="Rainbow Celebration"></button>
+      </div>
+      <label style="text-align:center">Choose your shape</label>
+      <div class="opt-row" id="fw-shapes">
+        <button class="opt-btn on" data-shape="burst">💥 Grand Burst</button>
+        <button class="opt-btn" data-shape="ring">⭕ Golden Ring</button>
+        <button class="opt-btn" data-shape="star">⭐ Shooting Star</button>
+        <button class="opt-btn" data-shape="heart">💛 Heart</button>
+      </div>
+      <div class="row-btn"><button class="btn rose big" id="fw-launch">🎆 Launch My Firework</button></div>
+      <p class="studio-status" id="fw-status">Your design: <b>Royal Gold · Grand Burst</b> — ready to fly!</p>
+    </div>
+
+    <h3 class="sec-title">The Wish Constellation ✨</h3>
+    <p class="sec-sub">Every star below is a wish. Tap inside the night sky to place twelve stars, watch them join into one shining constellation, and reveal its secret message.</p>
+    <div class="const-wrap">
+      <canvas id="wish-const" width="1040" height="520" aria-label="Wish constellation canvas — tap to place stars"></canvas>
+      <p class="const-status" id="const-status">0 of 12 stars placed — tap the sky to begin. 🌌</p>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn ghost" id="const-auto">✨ Complete it for me</button>
+        <button class="btn ghost" id="const-clear">↺ Start over</button>
+      </div>
+    </div>
+
+    <h3 class="sec-title">Build Your 2027 Vision Board 🔮</h3>
+    <p class="sec-sub">Picture the year you want, then build it. Tap everything 2027 should hold for you — pick at least three — and download your board as a keepsake picture.</p>
+    <div class="panel">
+      <div class="vision-grid" id="vision-grid">
+        <button class="vision-tile" data-vision="Dream Career"><span class="vi">💼</span>Dream Career</button>
+        <button class="vision-tile" data-vision="Strong Health"><span class="vi">💪</span>Strong Health</button>
+        <button class="vision-tile" data-vision="Big Travel"><span class="vi">✈️</span>Big Travel</button>
+        <button class="vision-tile" data-vision="Love &amp; Family"><span class="vi">💛</span>Love &amp; Family</button>
+        <button class="vision-tile" data-vision="Money Growth"><span class="vi">💰</span>Money Growth</button>
+        <button class="vision-tile" data-vision="New Skills"><span class="vi">📚</span>New Skills</button>
+        <button class="vision-tile" data-vision="A Happy Home"><span class="vi">🏡</span>A Happy Home</button>
+        <button class="vision-tile" data-vision="Bold Adventures"><span class="vi">🧭</span>Bold Adventures</button>
+      </div>
+      <div class="vision-preview" id="vision-preview">
+        <h4>🌟 My 2027 Vision Board 🌟</h4>
+        <p id="vision-empty">Nothing pinned yet — tap the tiles above and watch your year take shape here.</p>
+        <div class="vchips" id="vision-chips"></div>
+      </div>
+      <div class="row-btn" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" id="vision-download">⬇️ Download my vision board</button>
+      </div>
+      <p class="vision-status" id="vision-status" role="status"></p>
+    </div>
 
     <h3 class="sec-title">Make a Wish &amp; Set It Flying 🏮</h3>
     <p class="sec-sub">Write your biggest wish for 2027, release it as a sky lantern, and watch it join the Wall of Wishes below.</p>
@@ -876,7 +976,7 @@
   }
 
   /* celebration journey tracker */
-  var jDone={}, jTotal=8, jFill=document.getElementById("j-fill"), jCount=document.getElementById("j-count"), jMsg=document.getElementById("j-done-msg"), jCelebrated=false;
+  var jDone={}, jTotal=11, jFill=document.getElementById("j-fill"), jCount=document.getElementById("j-count"), jMsg=document.getElementById("j-done-msg"), jCelebrated=false;
   function markDone(key){
     if(jDone[key]) return; jDone[key]=true;
     var li=document.querySelector('.j-list li[data-j="'+key+'"]');
@@ -901,12 +1001,12 @@
   /* special dedication — golden lantern for Ram */
   var ramDone=document.getElementById("ram-done"), ramSent=false;
   document.getElementById("ram-lantern-btn").addEventListener("click",function(){
-    releaseLantern(true,"★ For Ram, with gratitude");
+    releaseLantern(true,"★ Special wishes for Ram");
     burst(innerWidth/2, Math.round(innerHeight*0.32)); ensureLoop();
     show(2);
     if(!ramSent){
       ramSent=true;
-      var chip=document.createElement("span"); chip.className="wish-chip"; chip.textContent="🏮 For Ram — health, success & a golden 2027, with gratitude from Moulya";
+      var chip=document.createElement("span"); chip.className="wish-chip"; chip.textContent="🏮 For Ram — health, success & a golden 2027 — special wishes from Moulya";
       wall.appendChild(chip);
       wishEmpty.style.display="none";
     }
@@ -918,7 +1018,7 @@
   function celebrateRam(big){
     show(big? 9 : 4);
     confetti();
-    releaseLantern(true,"★ For Ram, with gratitude");
+    releaseLantern(true,"★ Special wishes for Ram");
     setTimeout(function(){ releaseLantern(true,"👑 Ram — Guest of Honor"); },450);
     var card=document.getElementById("ram-card");
     if(card){ var r=card.getBoundingClientRect(); burst(Math.round(r.left+r.width/2), Math.max(80, Math.round(r.top+90))); ensureLoop(); }
@@ -984,7 +1084,7 @@
     ["July","🧳","Adventure calls: a journey, near or far, changes your story."],
     ["August","🏅","Recognition arrives for work you did when nobody was watching."],
     ["September","📖","A new skill or chapter begins — you'll be surprised how fast you grow."],
-    ["October","🍂","Gratitude turns ordinary October days into warm ones."],
+    ["October","🍂","Warmth and wonder turn ordinary October days into golden ones."],
     ["November","🤗","Old friends and warm reunions fill your November with light."],
     ["December","🎄","You end the year proud of yourself — the best gift of all."]
   ];
@@ -1001,6 +1101,146 @@
       if(monthsFound===12){ markDone("months"); confetti(); }
     });
     monthsBox.appendChild(b);
+  });
+
+  /* ——— Ram's star name constellation ——— */
+  var ramConst=document.getElementById("ram-const"), ramCtx=ramConst.getContext("2d"), ramNote=document.getElementById("ram-const-note");
+  var ramBitmap={
+    R:["11110","10001","10001","11110","10100","10010","10001"],
+    A:["01110","10001","10001","11111","10001","10001","10001"],
+    M:["10001","11011","10101","10101","10001","10001","10001"]
+  };
+  var ramPoints=[];
+  (function(){
+    var letters=["R","A","M"], unit=46, gap=28, totalW=3*5*unit+2*gap, ox=(ramConst.width-totalW)/2, oy=(ramConst.height-7*unit)/2;
+    letters.forEach(function(L,li){
+      var rows=ramBitmap[L];
+      for(var r=0;r<7;r++){ for(var c=0;c<5;c++){ if(rows[r].charAt(c)==="1"){ ramPoints.push({x:ox+li*(5*unit+gap)+c*unit+unit/2, y:oy+r*unit+unit/2, letter:li}); } } }
+    });
+  })();
+  var ramLit=0, ramTimer=null;
+  function drawRamConst(){
+    ramCtx.clearRect(0,0,ramConst.width,ramConst.height);
+    for(var s=0;s<40;s++){ ramCtx.fillStyle="rgba(255,255,255,.35)"; ramCtx.beginPath(); ramCtx.arc((s*173)%ramConst.width,(s*97)%ramConst.height,1.6,0,7); ramCtx.fill(); }
+    ramPoints.forEach(function(p,i){
+      var lit=i<ramLit;
+      if(lit && i>0 && ramPoints[i-1].letter===p.letter){ ramCtx.strokeStyle="rgba(242,193,78,.4)"; ramCtx.lineWidth=2; ramCtx.beginPath(); ramCtx.moveTo(ramPoints[i-1].x,ramPoints[i-1].y); ramCtx.lineTo(p.x,p.y); ramCtx.stroke(); }
+      ramCtx.beginPath(); ramCtx.arc(p.x,p.y,lit?7:3.4,0,7);
+      ramCtx.fillStyle=lit?"#ffe9a8":"rgba(255,233,168,.35)"; ramCtx.shadowColor=lit?"#f2c14e":"transparent"; ramCtx.shadowBlur=lit?18:0; ramCtx.fill(); ramCtx.shadowBlur=0;
+    });
+    if(ramLit>=ramPoints.length){
+      ramCtx.fillStyle="#ffe9a8"; ramCtx.textAlign="center"; ramCtx.font="700 30px Georgia, serif";
+      ramCtx.fillText("★ RAM ★", ramConst.width/2, ramConst.height-14);
+    }
+  }
+  drawRamConst();
+  document.getElementById("ram-const-btn").addEventListener("click",function(){
+    if(ramTimer) clearInterval(ramTimer);
+    if(reduce){ ramLit=ramPoints.length; drawRamConst(); ramNote.textContent="👑 Ram's name is shining in the stars — exactly where a special person belongs. 🌟"; burst(innerWidth/2,Math.round(innerHeight*0.3)); ensureLoop(); return; }
+    ramLit=0; drawRamConst();
+    ramNote.textContent="Lighting Ram's stars, one by one… ✨";
+    ramTimer=setInterval(function(){
+      ramLit+=2; if(ramLit>=ramPoints.length){ ramLit=ramPoints.length; clearInterval(ramTimer); ramTimer=null;
+        ramNote.textContent="👑 Ram's name is shining in the stars — exactly where a special person belongs. 🌟";
+        burst(innerWidth/2,Math.round(innerHeight*0.3)); ensureLoop(); show(2);
+      }
+      drawRamConst();
+    },45);
+  });
+
+  /* ——— Firework Studio ——— */
+  var fwColor="#f2c14e", fwColorName="Royal Gold", fwShape="burst", fwShapeName="Grand Burst", fwStatus=document.getElementById("fw-status");
+  function fwUpdate(){ fwStatus.innerHTML="Your design: <b>"+fwColorName+" · "+fwShapeName+"</b> — ready to fly!"; }
+  var swatches=document.querySelectorAll("#fw-colors .swatch");
+  for(var sw=0;sw<swatches.length;sw++){ swatches[sw].addEventListener("click",function(){
+    for(var a=0;a<swatches.length;a++) swatches[a].classList.remove("on");
+    this.classList.add("on"); fwColor=this.getAttribute("data-color"); fwColorName=this.getAttribute("data-name"); fwUpdate();
+  }); }
+  var shapeBtns=document.querySelectorAll("#fw-shapes .opt-btn");
+  for(var sh2=0;sh2<shapeBtns.length;sh2++){ shapeBtns[sh2].addEventListener("click",function(){
+    for(var b2=0;b2<shapeBtns.length;b2++) shapeBtns[b2].classList.remove("on");
+    this.classList.add("on"); fwShape=this.getAttribute("data-shape"); fwShapeName=this.textContent.trim().replace(/^[^\w]+/,""); fwUpdate();
+  }); }
+  function studioParticle(x,y,vx,vy,color,size){ parts.push({x:x,y:y,vx:vx,vy:vy,life:1,decay:0.009+Math.random()*0.01,color:color,size:size||2}); }
+  function studioColor(i){ return fwColor==="rainbow"? COLORS[i%COLORS.length] : fwColor; }
+  function launchStudio(){
+    var cx=innerWidth*(0.28+Math.random()*0.44), cy=innerHeight*(0.16+Math.random()*0.22), i, a, sp;
+    if(fwShape==="ring"){
+      for(i=0;i<44;i++){ a=(Math.PI*2*i)/44; studioParticle(cx,cy,Math.cos(a)*5.4,Math.sin(a)*5.4,studioColor(i),2.1); }
+    } else if(fwShape==="star"){
+      for(i=0;i<10;i++){ a=(Math.PI*2*i)/10 - Math.PI/2; sp=(i%2===0)? 6.4 : 2.7; studioParticle(cx,cy,Math.cos(a)*sp,Math.sin(a)*sp,studioColor(i),2.2); }
+      for(i=0;i<26;i++){ a=Math.random()*Math.PI*2; sp=1+Math.random()*2.4; studioParticle(cx,cy,Math.cos(a)*sp,Math.sin(a)*sp,studioColor(i+3),1.7); }
+    } else if(fwShape==="heart"){
+      for(i=0;i<42;i++){ var t=(Math.PI*2*i)/42; var hx=16*Math.pow(Math.sin(t),3), hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t); studioParticle(cx,cy,hx*0.34,-hy*0.34,studioColor(i),2.1); }
+    } else {
+      if(fwColor==="rainbow"){ for(i=0;i<COLORS.length;i++){ burst(cx+(i-3)*14, cy+Math.abs(i-3)*6, COLORS[i]); } }
+      else burst(cx,cy,fwColor);
+    }
+    ensureLoop();
+    fwStatus.innerHTML="🎆 <b>"+fwColorName+" · "+fwShapeName+"</b> — your firework just lit the sky!";
+    markDone("studio");
+    window.scrollTo({top:0,behavior: reduce?"auto":"smooth"});
+  }
+  document.getElementById("fw-launch").addEventListener("click",launchStudio);
+
+  /* ——— Wish Constellation ——— */
+  var cCanvas=document.getElementById("wish-const"), cCtx=cCanvas.getContext("2d"), cStatus=document.getElementById("const-status"), cStars=[], cDone=false;
+  function drawConst(){
+    cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
+    for(var s=0;s<70;s++){ cCtx.fillStyle="rgba(255,255,255,"+(0.14+((s*37)%50)/100)+")"; cCtx.beginPath(); cCtx.arc((s*211)%cCanvas.width,(s*131)%cCanvas.height,1.5,0,7); cCtx.fill(); }
+    if(cStars.length>1){ cCtx.strokeStyle="rgba(242,193,78,.65)"; cCtx.lineWidth=2.4; cCtx.beginPath(); cCtx.moveTo(cStars[0].x,cStars[0].y); for(var i=1;i<cStars.length;i++) cCtx.lineTo(cStars[i].x,cStars[i].y); if(cDone) cCtx.closePath(); cCtx.stroke(); }
+    cStars.forEach(function(p){ cCtx.beginPath(); cCtx.arc(p.x,p.y,7,0,7); cCtx.fillStyle="#ffe9a8"; cCtx.shadowColor="#f2c14e"; cCtx.shadowBlur=20; cCtx.fill(); cCtx.shadowBlur=0; cCtx.beginPath(); cCtx.arc(p.x,p.y,2.6,0,7); cCtx.fillStyle="#fff"; cCtx.fill(); });
+    if(cDone){ cCtx.fillStyle="#ffe9a8"; cCtx.textAlign="center"; cCtx.font="700 34px Georgia, serif"; cCtx.fillText("✦ Your 2027 shines bright ✦", cCanvas.width/2, cCanvas.height-26); }
+  }
+  function constUpdate(){
+    if(cDone){ cStatus.innerHTML="🌟 <b>Constellation complete!</b> Its secret message: the wishes you dare to name are the ones the year can find. Screenshot your sky!"; return; }
+    cStatus.textContent=cStars.length+" of 12 stars placed"+(cStars.length? " — keep going, your constellation is forming." : " — tap the sky to begin. 🌌");
+  }
+  function constFinish(){ if(cDone) return; cDone=true; drawConst(); constUpdate(); confetti(); show(4); markDone("constellation"); }
+  function constAdd(x,y){ if(cDone) return; cStars.push({x:x,y:y}); drawConst(); constUpdate(); if(cStars.length>=12) constFinish(); }
+  cCanvas.addEventListener("click",function(e){
+    var r=cCanvas.getBoundingClientRect(); if(!r.width) return;
+    constAdd(Math.round((e.clientX-r.left)*(cCanvas.width/r.width)), Math.round((e.clientY-r.top)*(cCanvas.height/r.height)));
+  });
+  document.getElementById("const-auto").addEventListener("click",function(){
+    var preset=[[140,330],[250,200],[380,300],[470,150],[590,270],[680,140],[790,260],[880,170],[940,320],[330,390],[560,400],[760,390]];
+    cStars=[]; cDone=false;
+    var step=0;
+    function next(){ if(step<preset.length){ cStars.push({x:preset[step][0],y:preset[step][1]}); step++; drawConst(); constUpdate(); if(step<preset.length) setTimeout(next, reduce?0:110); else constFinish(); } }
+    next();
+  });
+  document.getElementById("const-clear").addEventListener("click",function(){ cStars=[]; cDone=false; drawConst(); constUpdate(); });
+  drawConst();
+
+  /* ——— 2027 Vision Board ——— */
+  var visionTiles=document.querySelectorAll(".vision-tile"), visionChips=document.getElementById("vision-chips"), visionEmpty=document.getElementById("vision-empty"), visionStatus=document.getElementById("vision-status");
+  function chosenVision(){ var out=[]; for(var i=0;i<visionTiles.length;i++){ if(visionTiles[i].classList.contains("on")) out.push(visionTiles[i].getAttribute("data-vision")); } return out; }
+  function visionUpdate(){
+    var c=chosenVision();
+    visionChips.innerHTML="";
+    c.forEach(function(v){ var s=document.createElement("span"); s.className="vchip"; s.textContent=v; visionChips.appendChild(s); });
+    visionEmpty.textContent = c.length? ("In 2027, I am making room for "+c.length+" beautiful thing"+(c.length>1?"s":"")+". This board is my reminder, all year long. 🌟") : "Nothing pinned yet — tap the tiles above and watch your year take shape here.";
+    if(c.length>=3) markDone("vision");
+  }
+  for(var vt=0;vt<visionTiles.length;vt++){ visionTiles[vt].addEventListener("click",function(){ this.classList.toggle("on"); visionUpdate(); }); }
+  document.getElementById("vision-download").addEventListener("click",function(){
+    var c=chosenVision();
+    if(!c.length){ visionStatus.textContent="Pin at least one dream first. 👆"; setTimeout(function(){visionStatus.textContent="";},3000); return; }
+    try{
+      var vc=document.createElement("canvas"); vc.width=1080; vc.height=1080; var vg=vc.getContext("2d");
+      var grad=vg.createRadialGradient(540,220,80,540,540,840); grad.addColorStop(0,"#2a3577"); grad.addColorStop(.55,"#121a4a"); grad.addColorStop(1,"#070b24");
+      vg.fillStyle=grad; vg.fillRect(0,0,1080,1080);
+      for(var i=0;i<130;i++){ vg.fillStyle="rgba(255,255,255,"+(0.25+Math.random()*0.7)+")"; vg.beginPath(); vg.arc(Math.random()*1080,Math.random()*1080,Math.random()*2.4+0.6,0,7); vg.fill(); }
+      vg.strokeStyle="#f2c14e"; vg.lineWidth=6; vg.strokeRect(36,36,1008,1008);
+      vg.textAlign="center"; vg.fillStyle="#ffe9a8"; vg.font="900 92px Georgia, serif"; vg.fillText("My 2027 Vision Board",540,190);
+      vg.fillStyle="#c9c4e8"; vg.font="42px Verdana, sans-serif"; vg.fillText("The year I am building, one dream at a time",540,262);
+      vg.font="700 54px Georgia, serif";
+      c.forEach(function(v,idx){ var col=idx%2, row=Math.floor(idx/2); vg.fillStyle=(idx%2===0)?"#ffe9a8":"#ffb3c2"; vg.fillText("★ "+v, 290+col*500, 400+row*110); });
+      vg.fillStyle="#ffffff"; vg.font="italic 600 44px Georgia, serif"; vg.fillText("— Dream it. Pin it. Live it.",540,980);
+      var a=document.createElement("a"); a.download="my-2027-vision-board.png"; a.href=vc.toDataURL("image/png"); a.click();
+      visionStatus.textContent="Vision board downloaded — keep it where you'll see it all year! 🔮";
+    }catch(err){ visionStatus.textContent="Download isn't available here — screenshot your board above instead. 💛"; }
+    setTimeout(function(){ visionStatus.textContent=""; },4000);
   });
 
   /* copy helpers */
