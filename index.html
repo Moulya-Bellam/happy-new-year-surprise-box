@@ -46,6 +46,13 @@
   @keyframes trailfade{to{transform:translateY(-22px) scale(.4) rotate(50deg);opacity:0}}
   #fx{position:fixed;inset:0;pointer-events:none;z-index:5}
   main{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:28px 18px 56px}
+  /* MOULYA written in the stars */
+  .moulya-sky{max-width:780px;margin:20px auto 2px;text-align:center;padding:6px 4px 0}
+  .moulya-sky svg{width:100%;height:auto;display:block;overflow:visible}
+  .moulya-sky .name-line{stroke:rgba(242,193,78,.42);stroke-width:1.6;stroke-dasharray:3 7;stroke-linecap:round;fill:none}
+  .moulya-star{fill:#ffe9a8;filter:drop-shadow(0 0 7px rgba(242,193,78,.95));animation:twinkle var(--d,2.8s) ease-in-out infinite alternate}
+  .moulya-star.core{fill:#fff}
+  .moulya-caption{font-family:"Caveat",cursive;font-size:1.55rem;color:var(--gold2);margin:2px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
   /* countdown */
   .dateline{text-align:center;font-size:.86rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin:8px 0 4px}
   .count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto 6px}
@@ -432,7 +439,12 @@
   </div>
   <p class="count-note" id="count-note">until 2027 arrives 🎆</p>
   <div style="text-align:center;margin-top:14px"><span class="hero-badge"><i></i> The Ultimate Midnight Experience — Live Now</span></div>
-  <div class="ticker-wrap" aria-hidden="true"><div class="ticker" id="ticker"><span>✦ Happy New Year 2027 ✦ Health ✦ Joy ✦ Success ✦ Love ✦ Adventure ✦ Courage ✦ New Beginnings ✦ Fireworks ✦ &nbsp;</span><span>✦ Happy New Year 2027 ✦ Health ✦ Joy ✦ Success ✦ Love ✦ Adventure ✦ Courage ✦ New Beginnings ✦ Fireworks ✦ &nbsp;</span></div></div>
+  <div class="ticker-wrap" aria-hidden="true"><div class="ticker" id="ticker"><span>✦ Happy New Year 2027 ✦ Moulya ✦ Health ✦ Joy ✦ Success ✦ Love ✦ Adventure ✦ Courage ✦ New Beginnings ✦ Fireworks ✦ &nbsp;</span><span>✦ Happy New Year 2027 ✦ Moulya ✦ Health ✦ Joy ✦ Success ✦ Love ✦ Adventure ✦ Courage ✦ New Beginnings ✦ Fireworks ✦ &nbsp;</span></div></div>
+
+  <div class="moulya-sky">
+    <svg id="moulya-svg" viewBox="0 0 900 170" role="img" aria-label="The name MOULYA spelled out in golden stars"></svg>
+    <p class="moulya-caption">✦ Moulya — written in the stars for 2027 ✦</p>
+  </div>
 
   <div class="sky-bar">
     <button class="chip-btn" id="music-btn" aria-pressed="false">🎵 Play midnight chimes</button>
@@ -606,13 +618,13 @@
       <p class="studio-status" id="fw-status">Your design: <b>Royal Gold · Grand Burst</b> — ready to fly!</p>
     </div>
 
-    <h3 class="sec-title">The Wish Constellation ✨</h3>
-    <p class="sec-sub">Every star below is a wish. Tap inside the night sky to place twelve stars, watch them join into one shining constellation, and reveal its secret message.</p>
+    <h3 class="sec-title">The Wish Constellation — MOULYA in the Stars ✨</h3>
+    <p class="sec-sub">The stars themselves spell <b style="color:var(--gold2)">MOULYA</b>. Tap “Spell MOULYA in stars” and watch every letter light up, star by star — or tap inside the sky to place your own twelve wish stars.</p>
     <div class="const-wrap">
-      <canvas id="wish-const" width="1040" height="520" aria-label="Wish constellation canvas — tap to place stars"></canvas>
-      <p class="const-status" id="const-status">0 of 12 stars placed — tap the sky to begin. 🌌</p>
+      <canvas id="wish-const" width="1040" height="520" aria-label="Wish constellation canvas — the stars spell MOULYA"></canvas>
+      <p class="const-status" id="const-status">0 of 12 stars placed — tap the sky to begin, or spell MOULYA in stars below. 🌌</p>
       <div class="actions" style="margin-top:10px">
-        <button class="btn ghost" id="const-auto">✨ Complete it for me</button>
+        <button class="btn ghost" id="const-auto">✨ Spell MOULYA in stars</button>
         <button class="btn ghost" id="const-clear">↺ Start over</button>
       </div>
     </div>
@@ -891,6 +903,56 @@
     s.style.animationDelay=(Math.random()*3).toFixed(1)+"s";
     starBox.appendChild(s);
   }
+
+  /* MOULYA — the stars spell her name */
+  function letterStrokes(ch){
+    if(ch==="M") return [[[0,1],[0,0],[0.5,0.55],[1,0],[1,1]]];
+    if(ch==="O"){ var pts=[]; for(var a=0;a<=16;a++){ var t=a/16*Math.PI*2; pts.push([0.5+0.5*Math.cos(t),0.5+0.5*Math.sin(t)]); } return [pts]; }
+    if(ch==="U") return [[[0,0],[0,0.68],[0.14,0.9],[0.36,1],[0.64,1],[0.86,0.9],[1,0.68],[1,0]]];
+    if(ch==="L") return [[[0,0],[0,1],[1,1]]];
+    if(ch==="Y") return [[[0,0],[0.5,0.46],[1,0]],[[0.5,0.46],[0.5,1]]];
+    if(ch==="A") return [[[0,1],[0.5,0],[1,1]],[[0.27,0.64],[0.73,0.64]]];
+    return [];
+  }
+  function strokePoints(stroke, ox, oy, w, h){
+    var out=[];
+    for(var i=0;i<stroke.length-1;i++){
+      var x1=stroke[i][0], y1=stroke[i][1], x2=stroke[i+1][0], y2=stroke[i+1][1];
+      var dist=Math.sqrt((x2-x1)*(x2-x1)*w*w+(y2-y1)*(y2-y1)*h*h);
+      var steps=Math.max(2, Math.round(dist/17));
+      for(var s2=0;s2<steps;s2++){ var t=s2/steps; out.push({x:ox+(x1+(x2-x1)*t)*w, y:oy+(y1+(y2-y1)*t)*h, core:(s2===0)}); }
+    }
+    var last=stroke[stroke.length-1]; out.push({x:ox+last[0]*w, y:oy+last[1]*h, core:true});
+    return out;
+  }
+  function nameStarGroups(name, ox, oy, lw, lh, gap){
+    var groups=[], x=ox;
+    for(var n=0;n<name.length;n++){
+      var strokes=letterStrokes(name[n]);
+      for(var k=0;k<strokes.length;k++) groups.push(strokePoints(strokes[k], x, oy, lw, lh));
+      x+=lw+gap;
+    }
+    return groups;
+  }
+  (function buildMoulyaSky(){
+    var svg=document.getElementById("moulya-svg"); if(!svg) return;
+    var NS="http://www.w3.org/2000/svg";
+    var groups=nameStarGroups("MOULYA", 26, 20, 118, 130, 28);
+    var idx=0;
+    groups.forEach(function(g){
+      var line=document.createElementNS(NS,"polyline"); line.setAttribute("class","name-line");
+      line.setAttribute("points", g.map(function(p){return p.x.toFixed(1)+","+p.y.toFixed(1);}).join(" "));
+      svg.appendChild(line);
+      g.forEach(function(p){
+        var c=document.createElementNS(NS,"circle");
+        c.setAttribute("cx",p.x.toFixed(1)); c.setAttribute("cy",p.y.toFixed(1));
+        c.setAttribute("r", p.core?4.6:2.9); c.setAttribute("class","moulya-star"+(p.core?" core":""));
+        c.style.animationDelay=((idx%17)*0.22).toFixed(2)+"s";
+        c.style.setProperty("--d",(2.2+(idx%9)*0.28).toFixed(2)+"s");
+        svg.appendChild(c); idx++;
+      });
+    });
+  })();
 
   /* shooting stars */
   function shootingStar(){
@@ -1353,32 +1415,43 @@
   document.getElementById("fw-launch").addEventListener("click",launchStudio);
 
   /* ——— Wish Constellation ——— */
-  var cCanvas=document.getElementById("wish-const"), cCtx=cCanvas.getContext("2d"), cStatus=document.getElementById("const-status"), cStars=[], cDone=false;
+  var cCanvas=document.getElementById("wish-const"), cCtx=cCanvas.getContext("2d"), cStatus=document.getElementById("const-status"), cStars=[], cDone=false, cGroups=null, cAuto=false, cNameDone=false;
   function drawConst(){
     cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
     for(var s=0;s<70;s++){ cCtx.fillStyle="rgba(255,255,255,"+(0.14+((s*37)%50)/100)+")"; cCtx.beginPath(); cCtx.arc((s*211)%cCanvas.width,(s*131)%cCanvas.height,1.5,0,7); cCtx.fill(); }
-    if(cStars.length>1){ cCtx.strokeStyle="rgba(242,193,78,.65)"; cCtx.lineWidth=2.4; cCtx.beginPath(); cCtx.moveTo(cStars[0].x,cStars[0].y); for(var i=1;i<cStars.length;i++) cCtx.lineTo(cStars[i].x,cStars[i].y); if(cDone) cCtx.closePath(); cCtx.stroke(); }
+    cCtx.strokeStyle="rgba(242,193,78,.65)"; cCtx.lineWidth=2.4;
+    if(cGroups){
+      cGroups.forEach(function(g){ if(g.length>1){ cCtx.beginPath(); cCtx.moveTo(g[0].x,g[0].y); for(var gi=1;gi<g.length;gi++) cCtx.lineTo(g[gi].x,g[gi].y); cCtx.stroke(); } });
+    } else if(cStars.length>1){ cCtx.beginPath(); cCtx.moveTo(cStars[0].x,cStars[0].y); for(var i=1;i<cStars.length;i++) cCtx.lineTo(cStars[i].x,cStars[i].y); if(cDone && !cNameDone) cCtx.closePath(); cCtx.stroke(); }
     cStars.forEach(function(p){ cCtx.beginPath(); cCtx.arc(p.x,p.y,7,0,7); cCtx.fillStyle="#ffe9a8"; cCtx.shadowColor="#f2c14e"; cCtx.shadowBlur=20; cCtx.fill(); cCtx.shadowBlur=0; cCtx.beginPath(); cCtx.arc(p.x,p.y,2.6,0,7); cCtx.fillStyle="#fff"; cCtx.fill(); });
-    if(cDone){ cCtx.fillStyle="#ffe9a8"; cCtx.textAlign="center"; cCtx.font="700 34px Georgia, serif"; cCtx.fillText("✦ Your 2027 shines bright ✦", cCanvas.width/2, cCanvas.height-26); }
+    if(cDone){ cCtx.fillStyle="#ffe9a8"; cCtx.textAlign="center"; cCtx.font="700 32px Georgia, serif"; cCtx.fillText(cNameDone? "✦ MOULYA — written in the stars ✦" : "✦ Your 2027 shines bright ✦", cCanvas.width/2, cCanvas.height-26); }
   }
   function constUpdate(){
-    if(cDone){ cStatus.innerHTML="🌟 <b>Constellation complete!</b> Its secret message: the wishes you dare to name are the ones the year can find. Screenshot your sky!"; return; }
-    cStatus.textContent=cStars.length+" of 12 stars placed"+(cStars.length? " — keep going, your constellation is forming." : " — tap the sky to begin. 🌌");
+    if(cDone){ cStatus.innerHTML= cNameDone? "🌟 <b>MOULYA is written in the stars!</b> Every letter is made of golden wish stars — a name the whole 2027 sky celebrates. Screenshot your sky!" : "🌟 <b>Constellation complete!</b> Its secret message: the wishes you dare to name are the ones the year can find. Screenshot your sky!"; return; }
+    if(cAuto){ cStatus.textContent=cStars.length+" stars placed — spelling MOULYA in the sky, letter by letter… ✨"; return; }
+    cStatus.textContent=cStars.length+" of 12 stars placed"+(cStars.length? " — keep going, your constellation is forming." : " — tap the sky to begin, or spell MOULYA in stars below. 🌌");
   }
   function constFinish(){ if(cDone) return; cDone=true; drawConst(); constUpdate(); confetti(); show(4); markDone("constellation"); }
-  function constAdd(x,y){ if(cDone) return; cStars.push({x:x,y:y}); drawConst(); constUpdate(); if(cStars.length>=12) constFinish(); }
+  function constAdd(x,y){ if(cDone) return; cGroups=null; cStars.push({x:x,y:y}); drawConst(); constUpdate(); if(cStars.length>=12) constFinish(); }
   cCanvas.addEventListener("click",function(e){
     var r=cCanvas.getBoundingClientRect(); if(!r.width) return;
     constAdd(Math.round((e.clientX-r.left)*(cCanvas.width/r.width)), Math.round((e.clientY-r.top)*(cCanvas.height/r.height)));
   });
   document.getElementById("const-auto").addEventListener("click",function(){
-    var preset=[[140,330],[250,200],[380,300],[470,150],[590,270],[680,140],[790,260],[880,170],[940,320],[330,390],[560,400],[760,390]];
-    cStars=[]; cDone=false;
-    var step=0;
-    function next(){ if(step<preset.length){ cStars.push({x:preset[step][0],y:preset[step][1]}); step++; drawConst(); constUpdate(); if(step<preset.length) setTimeout(next, reduce?0:110); else constFinish(); } }
+    var groups=nameStarGroups("MOULYA", 62, 120, 132, 230, 24);
+    var flat=[]; groups.forEach(function(g){ g.forEach(function(p){ flat.push(p); }); });
+    cStars=[]; cGroups=[]; cDone=false; cNameDone=false; cAuto=true;
+    var step=0, gStep=0;
+    function next(){
+      if(gStep<groups.length){
+        var g=groups[gStep];
+        if(step<g.length){ cStars.push(g[step]); if(!cGroups[gStep]) cGroups[gStep]=[]; cGroups[gStep].push(g[step]); step++; drawConst(); constUpdate(); setTimeout(next, reduce?0:55); }
+        else { gStep++; step=0; setTimeout(next, reduce?0:120); }
+      } else { cAuto=false; cNameDone=true; constFinish(); }
+    }
     next();
   });
-  document.getElementById("const-clear").addEventListener("click",function(){ cStars=[]; cDone=false; drawConst(); constUpdate(); });
+  document.getElementById("const-clear").addEventListener("click",function(){ cStars=[]; cGroups=null; cDone=false; cAuto=false; cNameDone=false; drawConst(); constUpdate(); });
   drawConst();
 
   /* ——— 2027 Vision Board ——— */
