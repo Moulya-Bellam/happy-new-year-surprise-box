@@ -397,6 +397,17 @@
   .screen-glow{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(circle at 50% 40%,rgba(242,193,78,.28),transparent 60%)}
   .screen-glow.on{animation:glowpulse 1s ease-in-out 6}
   @keyframes glowpulse{0%,100%{opacity:0}50%{opacity:1}}
+  /* MOULYA constellation flare */
+  .moulya-sky.flare svg{animation:nameflare 2.6s ease}
+  .moulya-sky.flare .moulya-star{fill:#fff}
+  .moulya-sky.flare .moulya-caption{color:#fff}
+  @keyframes nameflare{0%{filter:brightness(1)}30%{filter:brightness(1.9) drop-shadow(0 0 22px rgba(242,193,78,.9))}100%{filter:brightness(1)}}
+  /* golden guestbook */
+  .guest-wall{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .guest-card{background:linear-gradient(150deg,#fff3c4,var(--gold) 70%,#d9a62e);color:#4a3200;border-radius:12px;padding:12px 18px 10px;min-width:130px;box-shadow:0 12px 26px rgba(0,0,0,.35);animation:rise .5s ease both;transform:rotate(-1deg)}
+  .guest-card:nth-child(2n){transform:rotate(1.2deg)}
+  .guest-card .g-name{font-family:"Caveat",cursive;font-size:1.6rem;line-height:1.1}
+  .guest-card .g-sub{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.75}
   /* finale */
   .finale{text-align:center;margin-top:52px;background:linear-gradient(160deg,rgba(233,69,96,.14),rgba(242,193,78,.10));border:1px solid var(--line);border-radius:22px;padding:32px 20px}
   .finale h3{font-family:"Playfair Display",serif;color:#fff;font-size:1.7rem;margin:0 0 8px}
@@ -516,9 +527,9 @@
 
     <div class="journey" id="journey">
       <h4>🗺️ Your Celebration Journey</h4>
-      <p class="j-note">This box holds more than one surprise. Complete all twenty-two stops on the journey below and the sky itself will celebrate you.</p>
+      <p class="j-note">This box holds more than one surprise. Complete all twenty-three stops on the journey below and the sky itself will celebrate you.</p>
       <div class="j-bar"><div class="j-fill" id="j-fill"></div></div>
-      <p class="j-count" id="j-count">0 of 22 surprises discovered</p>
+      <p class="j-count" id="j-count">0 of 23 surprises discovered</p>
       <ul class="j-list">
         <li data-j="open"><span class="dot">✓</span>Open the surprise box</li>
         <li data-j="tiles"><span class="dot">✓</span>Unwrap all four wishes</li>
@@ -542,6 +553,7 @@
         <li data-j="globe"><span class="dot">✓</span>Shake the magic snow globe</li>
         <li data-j="envelope"><span class="dot">✓</span>Open a lucky envelope</li>
         <li data-j="powerword"><span class="dot">✓</span>Reveal your 2027 power word</li>
+        <li data-j="guestbook"><span class="dot">✓</span>Sign the Golden Guestbook</li>
       </ul>
       <p class="j-done-msg" id="j-done-msg">🏆 Journey complete! You found every surprise in the box — 2027 is officially yours. 🎆</p>
     </div>
@@ -859,6 +871,17 @@
       <p class="copied" id="word-status" role="status"></p>
     </div>
 
+    <h3 class="sec-title">Sign the Golden Guestbook of 2027 ✍️</h3>
+    <p class="sec-sub">Leave your name in gold. Sign the guestbook and watch your name light up the midnight sky — the first signature of your best year yet.</p>
+    <div class="panel" style="text-align:center">
+      <label for="guest-name" style="text-align:center">Your name</label>
+      <input type="text" id="guest-name" maxlength="26" placeholder="e.g. Alex" autocomplete="off" style="text-align:center">
+      <div class="row-btn"><button class="btn rose big" id="guest-sign">✍️ Sign in Gold &amp; Light the Sky</button></div>
+      <p class="copied" id="guest-status" role="status"></p>
+      <div class="guest-wall" id="guest-wall"></div>
+      <p class="wish-empty" id="guest-empty">No signatures yet — yours could be the very first name of 2027. 🌟</p>
+    </div>
+
     <div class="finale">
       <h3>Ready for the Grand Finale? 🎇</h3>
       <p>One last button. Fifteen fireworks, a rain of confetti, a meteor shower, and every lantern in the sky — all at once, for everyone celebrating 2027.</p>
@@ -1120,32 +1143,40 @@
     }
   });
 
-  /* open the box — the box, the gold "tap" pill, and anywhere in the box
-     zone all open it, so no tap on or around the gift can land on a dead spot */
+  /* open the box — wired on pointerdown AND click, on the box, the gold
+     "tap" pill, and anywhere in the box zone. pointerdown fires the instant
+     a finger lands, so the open starts even when the page is still gliding
+     and the follow-up click would be swallowed as a scroll. Every cosmetic
+     step is guarded, the reveal is applied before any decoration, and a
+     second safety timer guarantees the surprise opens even if the first
+     timer is throttled by the webview. */
   var opened=false, opening=false, btn=document.getElementById("box-btn"), reveal=document.getElementById("reveal"), hint=document.getElementById("tap-hint");
+  function finishOpen(){
+    if(opened) return; opened=true; opening=false;
+    try{ gift.classList.remove("shaking"); }catch(err){}
+    zone.classList.add("opened");
+    hint.classList.add("hide");
+    try{ btn.setAttribute("aria-label","The surprise box is open"); }catch(err){}
+    /* reveal the surprise FIRST — the celebration effects below are
+       decoration, and a failure in any of them must never block it */
+    reveal.classList.add("show");
+    try{ confetti(); show(reduce?2:7); }catch(err){}
+    try{ releaseLantern(true,"Happy New Year! 🎉"); }catch(err){}
+    try{ cinematicBurst(); markDone("open"); flareName(); }catch(err){}
+    setTimeout(function(){ try{ reveal.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); }catch(err){} },450);
+  }
   function openBox(){
     if(opened||opening) return; opening=true;
-    gift.style.transform="";
-    gift.classList.add("shaking");
-    hint.textContent="✨ Opening your surprise…";
-    setTimeout(function(){
-      opened=true; opening=false;
-      gift.classList.remove("shaking");
-      zone.classList.add("opened");
-      hint.classList.add("hide");
-      btn.setAttribute("aria-label","The surprise box is open");
-      /* reveal the surprise FIRST — the celebration effects below are
-         decoration, and a failure in any of them must never block it */
-      reveal.classList.add("show");
-      try{ confetti(); show(reduce?2:7); }catch(err){}
-      try{ releaseLantern(true,"Happy New Year! 🎉"); }catch(err){}
-      try{ cinematicBurst(); markDone("open"); }catch(err){}
-      setTimeout(function(){ try{ reveal.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); }catch(err){} },450);
-    }, reduce? 60 : 800);
+    try{ gift.style.transform=""; gift.classList.add("shaking"); }catch(err){}
+    try{ hint.textContent="✨ Opening your surprise…"; }catch(err){}
+    setTimeout(finishOpen, reduce? 60 : 500);
+    setTimeout(finishOpen, 1500); /* safety net — the box always opens */
   }
-  btn.addEventListener("click",openBox);
-  hint.addEventListener("click",openBox);
-  zone.addEventListener("click",openBox);
+  ["pointerdown","click"].forEach(function(evt){
+    btn.addEventListener(evt,openBox);
+    hint.addEventListener(evt,openBox);
+    zone.addEventListener(evt,openBox);
+  });
 
   document.getElementById("replay").addEventListener("click",function(){
     opened=false; opening=false; zone.classList.remove("opened"); reveal.classList.remove("show"); hint.classList.remove("hide");
@@ -1282,7 +1313,7 @@
   }
 
   /* celebration journey tracker */
-  var jDone={}, jTotal=22, jFill=document.getElementById("j-fill"), jCount=document.getElementById("j-count"), jMsg=document.getElementById("j-done-msg"), jCelebrated=false;
+  var jDone={}, jTotal=23, jFill=document.getElementById("j-fill"), jCount=document.getElementById("j-count"), jMsg=document.getElementById("j-done-msg"), jCelebrated=false;
   function markDone(key){
     if(jDone[key]) return; jDone[key]=true;
     var li=document.querySelector('.j-list li[data-j="'+key+'"]');
@@ -1886,6 +1917,34 @@
     window.scrollTo({top:0,behavior: reduce?"auto":"smooth"});
     setTimeout(function(){ if(megaStatus) megaStatus.textContent=""; },6000);
   });
+
+  /* MOULYA constellation flare — her name in the stars blazes bright */
+  function flareName(){
+    var sky=document.querySelector(".moulya-sky"); if(!sky) return;
+    sky.classList.remove("flare"); void sky.offsetWidth; sky.classList.add("flare");
+    setTimeout(function(){ sky.classList.remove("flare"); },2700);
+  }
+
+  /* ——— GOLDEN GUESTBOOK OF 2027 ——— */
+  var guestBtn=document.getElementById("guest-sign"), guestInput=document.getElementById("guest-name"), guestWall=document.getElementById("guest-wall"), guestStatus=document.getElementById("guest-status"), guestEmpty=document.getElementById("guest-empty");
+  function signGuestbook(){
+    var name=(guestInput.value||"").trim();
+    if(!name){ guestStatus.textContent="Type your name first — the sky is waiting for it! ✍️"; guestInput.focus(); return; }
+    if(guestEmpty) guestEmpty.style.display="none";
+    var card=document.createElement("div"); card.className="guest-card";
+    var nm=document.createElement("div"); nm.className="g-name"; nm.textContent=name;
+    var sub=document.createElement("div"); sub.className="g-sub"; sub.textContent="✦ First signatures of 2027 ✦";
+    card.appendChild(nm); card.appendChild(sub); guestWall.appendChild(card);
+    var cap=document.getElementById("show-cap"), capText=document.getElementById("show-cap-text");
+    if(cap&&capText){ capText.textContent="Happy New Year, "+name+"! 🎉"; cap.classList.remove("on"); void cap.offsetWidth; cap.classList.add("on"); setTimeout(function(){ cap.classList.remove("on"); },2600); }
+    show(5); confetti(); flareName();
+    try{ releaseLantern(true,"Happy New Year, "+name+"!"); }catch(err){}
+    guestStatus.textContent="✨ "+name+" — your name is in the sky and in the Golden Guestbook. Happy 2027!";
+    guestInput.value="";
+    markDone("guestbook");
+  }
+  if(guestBtn) guestBtn.addEventListener("click",signGuestbook);
+  if(guestInput) guestInput.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); signGuestbook(); } });
 
   /* copy helpers */
   function copyText(text, out, okMsg){
