@@ -66,7 +66,7 @@
   /* MOULYA written in the stars */
   .moulya-sky{max-width:780px;margin:26px auto 2px;text-align:center;padding:6px 4px 0}
   .moulya-sky svg{width:100%;height:auto;display:block;overflow:visible}
-  .moulya-sky .name-line{stroke:rgba(255,233,168,.75);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 5px rgba(242,193,78,.65))}
+  .moulya-sky .name-line{stroke:rgba(255,233,168,.92);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 6px rgba(242,193,78,.8))}
   .moulya-star{fill:#ffe9a8;filter:drop-shadow(0 0 7px rgba(242,193,78,.95));animation:twinkle var(--d,2.8s) ease-in-out infinite alternate;transition:opacity .3s ease}
   .moulya-star.waiting{opacity:.18;animation:none}
   .moulya-star.lit{animation:starpop .45s ease,twinkle var(--d,2.8s) ease-in-out .45s infinite alternate}
@@ -434,7 +434,13 @@
   var connecting=false;
   function connectStars(){
     if(connecting || !nameLines.length) return;
-    if(reduce){ return; }
+    if(reduce){
+      /* reduced motion: connect instantly — solid glowing lines, all stars lit */
+      nameLines.forEach(function(l){ l.style.transition="none"; l.style.strokeDasharray="none"; l.style.strokeDashoffset="0"; });
+      nameStarEls.forEach(function(g){ g.forEach(function(c){ c.classList.remove("waiting"); c.classList.add("lit"); }); });
+      try{ flareName(); }catch(err){}
+      return;
+    }
     connecting=true;
     var totalDelay=0;
     nameLines.forEach(function(line, li){
@@ -456,7 +462,7 @@
             setTimeout(function(){ c.classList.remove("waiting"); c.classList.add("lit"); }, stars2.length>1 ? (dur2*si/(stars2.length-1)) : 0);
           });
           setTimeout(function(){
-            line2.style.transition="none"; line2.style.strokeDasharray="3 7"; line2.style.strokeDashoffset="0";
+            line2.style.transition="none"; line2.style.strokeDasharray="none"; line2.style.strokeDashoffset="0";
             if(li===nameLines.length-1){ connecting=false; try{ flareName(); }catch(err){} }
           }, dur2+80);
         }, delay);
@@ -464,7 +470,7 @@
       totalDelay+=dur*0.82;
     });
     /* safety: never leave the name half-connected */
-    setTimeout(function(){ connecting=false; nameLines.forEach(function(l){ l.style.strokeDasharray="3 7"; l.style.strokeDashoffset="0"; }); nameStarEls.forEach(function(g){ g.forEach(function(c){ c.classList.remove("waiting"); }); }); }, totalDelay+4000);
+    setTimeout(function(){ connecting=false; nameLines.forEach(function(l){ l.style.transition="none"; l.style.strokeDasharray="none"; l.style.strokeDashoffset="0"; }); nameStarEls.forEach(function(g){ g.forEach(function(c){ c.classList.remove("waiting"); }); }); }, totalDelay+4000);
   }
   var moulyaSky=document.querySelector(".moulya-sky");
   function flareName(){
@@ -475,6 +481,13 @@
   }
   var connectBtn=document.getElementById("connect-stars-btn");
   if(connectBtn) connectBtn.addEventListener("click",function(){ connectStars(); });
+  /* tapping the MOULYA name in the sky itself also connects the stars */
+  var moulyaSvg=document.getElementById("moulya-svg");
+  if(moulyaSvg){
+    moulyaSvg.style.cursor="pointer";
+    moulyaSvg.setAttribute("title","Tap to connect the stars");
+    ["pointerdown","click"].forEach(function(evt){ moulyaSvg.addEventListener(evt,function(){ try{ connectStars(); }catch(err){} }); });
+  }
   setTimeout(function(){ try{ connectStars(); }catch(err){} },700);
 
   /* Typewriter — a wish types itself out letter by letter */
