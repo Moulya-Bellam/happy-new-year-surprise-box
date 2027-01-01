@@ -333,6 +333,63 @@
   .aura-card h4{font-family:"Playfair Display",serif;font-size:1.35rem;margin:0 0 6px}
   .aura-card p{line-height:1.65;margin:0;color:rgba(255,255,255,.92)}
   .aura-card .aura-lucky{font-family:"Caveat",cursive;font-size:1.35rem;margin-top:10px;color:#fff}
+  /* === VERY IMPRESSIVE UPGRADE PACK === */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+  .ticker-wrap{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(242,193,78,.08);margin:18px -18px 0;padding:9px 0;position:relative;z-index:2}
+  .ticker{display:flex;gap:0;white-space:nowrap;width:max-content;animation:tickmove 28s linear infinite;font-family:"Playfair Display",serif;font-weight:700;letter-spacing:.14em;color:var(--gold2);font-size:.92rem;text-transform:uppercase}
+  @keyframes tickmove{to{transform:translateX(-50%)}}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,var(--gold),#ff5d7a);color:#fff;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;padding:7px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(233,69,96,.35)}
+  .hero-badge i{width:8px;height:8px;background:#fff;border-radius:50%;display:inline-block;animation:tickpop 1s infinite}
+  /* world tour */
+  .world-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:760px){.world-grid{grid-template-columns:repeat(2,1fr)}}
+  .city-card{background:linear-gradient(165deg,#1d2763,#0e1436);border:1px solid var(--line);border-radius:18px;padding:18px 12px 14px;text-align:center;cursor:pointer;color:var(--ink);font-family:inherit;position:relative;overflow:hidden}
+  .city-card::before{content:"";position:absolute;inset:0;background:radial-gradient(200px 90px at 50% 0%,rgba(242,193,78,.22),transparent 70%);opacity:0;transition:opacity .3s}
+  .city-card:hover::before,.city-card.active::before{opacity:1}
+  .city-card .flag{font-size:2rem;line-height:1}
+  .city-card b{display:block;font-family:"Playfair Display",serif;font-size:1.05rem;color:#fff;margin:7px 0 2px}
+  .city-card .ctime{font-size:1.25rem;font-weight:700;color:var(--gold2);letter-spacing:.04em}
+  .city-card .cnote{font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:4px}
+  .city-card.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.25),0 18px 34px rgba(0,0,0,.4)}
+  .world-status{text-align:center;color:var(--muted);min-height:26px;margin:14px 0 0;line-height:1.6}
+  .world-status b{color:var(--gold2)}
+  /* symphony piano */
+  .piano{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+  .pkey{flex:1 1 62px;max-width:86px;min-height:118px;border-radius:14px;border:1px solid rgba(255,255,255,.2);cursor:pointer;color:#fff;font-family:inherit;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 4px;gap:6px;box-shadow:0 14px 28px rgba(0,0,0,.35);transition:transform .12s}
+  .pkey:active{transform:scale(.94) translateY(4px)}
+  .pkey span{font-size:1.3rem}.pkey small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.95}
+  .symphony-status{text-align:center;color:var(--muted);min-height:24px;margin:12px 0 0;line-height:1.6}
+  .symphony-status b{color:var(--gold2)}
+  /* snow globe */
+  .globe-stage{max-width:520px;margin:0 auto;text-align:center}
+  .globe{width:min(300px,78vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 30%,#2e3d8f,#0b123a 72%);border:6px solid rgba(255,233,168,.85);box-shadow:0 0 0 10px rgba(242,193,78,.15),0 30px 60px rgba(0,0,0,.55),inset 0 -30px 50px rgba(255,255,255,.12);position:relative;overflow:hidden;cursor:pointer}
+  .globe.shaking{animation:globeshake .7s ease-in-out}
+  @keyframes globeshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg) translateX(-8px)}40%{transform:rotate(5deg) translateX(8px)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+  .globe .snow-ground{position:absolute;left:6%;right:6%;bottom:7%;height:22%;background:#fff;border-radius:50%;opacity:.96}
+  .globe .tree{position:absolute;bottom:20%;font-size:3.2rem;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+  .globe .globe-msg{position:absolute;left:12px;right:12px;bottom:32%;text-align:center;font-family:"Caveat",cursive;font-size:1.35rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8);line-height:1.2}
+  .globe-base{width:min(220px,58vw);height:28px;margin:-4px auto 0;background:linear-gradient(180deg,var(--gold2),#b57f12);border-radius:6px 6px 18px 18px;box-shadow:0 14px 28px rgba(0,0,0,.45)}
+  .flake{position:absolute;top:-10px;color:#fff;pointer-events:none;animation:flakefall linear forwards;text-shadow:0 0 8px #fff}
+  @keyframes flakefall{to{transform:translateY(320px) translateX(18px) rotate(220deg);opacity:.2}}
+  /* lucky envelopes */
+  .envelopes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .envelope{width:96px;height:132px;border-radius:12px;border:2px solid var(--gold2);background:linear-gradient(165deg,#e94560,#9c1836);color:#ffe9a8;cursor:pointer;font-family:inherit;position:relative;box-shadow:0 16px 32px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}
+  .envelope::before{content:"";position:absolute;top:0;left:0;right:0;height:42px;background:linear-gradient(180deg,rgba(255,233,168,.35),transparent);clip-path:polygon(0 0,100% 0,50% 100%)}
+  .envelope .eseal{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold));color:#7a5200;display:flex;align-items:center;justify-content:center;font-weight:900;z-index:1}
+  .envelope.opened{background:linear-gradient(165deg,#fff3c4,var(--gold));color:#5a4300;transform:rotate(-3deg) scale(1.05)}
+  .envelope.dim{opacity:.45}
+  .envelope-status{text-align:center;color:var(--muted);min-height:28px;margin:14px 0 0;line-height:1.6;font-size:1.02rem}
+  .envelope-status b{color:var(--gold2);font-family:"Playfair Display",serif;font-size:1.2rem}
+  /* power word */
+  .word-stage{max-width:560px;margin:0 auto;text-align:center;background:radial-gradient(420px 220px at 50% 0%,rgba(123,94,167,.35),transparent 70%),rgba(255,255,255,.05);border:1px solid var(--line);border-radius:22px;padding:28px 20px}
+  .power-word{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1;background:linear-gradient(100deg,#fff,var(--gold2),#ff8fab,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;min-height:72px;display:flex;align-items:center;justify-content:center}
+  .power-word.pop{animation:stampin 1s ease both}
+  .word-meaning{color:var(--muted);line-height:1.65;min-height:52px;margin:8px 0 16px}
+  /* mega celebration */
+  .mega{margin-top:22px;background:#070b24;border:1px dashed rgba(242,193,78,.6);border-radius:18px;padding:18px}
+  .screen-glow{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(circle at 50% 40%,rgba(242,193,78,.28),transparent 60%)}
+  .screen-glow.on{animation:glowpulse 1s ease-in-out 6}
+  @keyframes glowpulse{0%,100%{opacity:0}50%{opacity:1}}
   /* finale */
   .finale{text-align:center;margin-top:52px;background:linear-gradient(160deg,rgba(233,69,96,.14),rgba(242,193,78,.10));border:1px solid var(--line);border-radius:22px;padding:32px 20px}
   .finale h3{font-family:"Playfair Display",serif;color:#fff;font-size:1.7rem;margin:0 0 8px}
@@ -356,6 +413,8 @@
 <div class="nebula" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="stars" id="stars" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="screen-glow" id="screen-glow" aria-hidden="true"></div>
 <div class="moon" aria-hidden="true"></div>
 <div id="lanterns" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -372,6 +431,8 @@
     <div class="unit" id="unit-s"><b id="cd-s">–</b><span>Seconds</span></div>
   </div>
   <p class="count-note" id="count-note">until 2027 arrives 🎆</p>
+  <div style="text-align:center;margin-top:14px"><span class="hero-badge"><i></i> The Ultimate Midnight Experience — Live Now</span></div>
+  <div class="ticker-wrap" aria-hidden="true"><div class="ticker" id="ticker"><span>✦ Happy New Year 2027 ✦ Health ✦ Joy ✦ Success ✦ Love ✦ Adventure ✦ Courage ✦ New Beginnings ✦ Fireworks ✦ &nbsp;</span><span>✦ Happy New Year 2027 ✦ Health ✦ Joy ✦ Success ✦ Love ✦ Adventure ✦ Courage ✦ New Beginnings ✦ Fireworks ✦ &nbsp;</span></div></div>
 
   <div class="sky-bar">
     <button class="chip-btn" id="music-btn" aria-pressed="false">🎵 Play midnight chimes</button>
@@ -443,9 +504,9 @@
 
     <div class="journey" id="journey">
       <h4>🗺️ Your Celebration Journey</h4>
-      <p class="j-note">This box holds more than one surprise. Complete all seventeen stops on the journey below and the sky itself will celebrate you.</p>
+      <p class="j-note">This box holds more than one surprise. Complete all twenty-two stops on the journey below and the sky itself will celebrate you.</p>
       <div class="j-bar"><div class="j-fill" id="j-fill"></div></div>
-      <p class="j-count" id="j-count">0 of 17 surprises discovered</p>
+      <p class="j-count" id="j-count">0 of 22 surprises discovered</p>
       <ul class="j-list">
         <li data-j="open"><span class="dot">✓</span>Open the surprise box</li>
         <li data-j="tiles"><span class="dot">✓</span>Unwrap all four wishes</li>
@@ -464,6 +525,11 @@
         <li data-j="grandshow"><span class="dot">✓</span>Watch the Grand Fireworks Show</li>
         <li data-j="fountain"><span class="dot">✓</span>Toss a coin in the Wish Fountain</li>
         <li data-j="aura"><span class="dot">✓</span>Discover your 2027 aura</li>
+        <li data-j="world"><span class="dot">✓</span>Tour midnight around the world</li>
+        <li data-j="symphony"><span class="dot">✓</span>Play the Fireworks Symphony</li>
+        <li data-j="globe"><span class="dot">✓</span>Shake the magic snow globe</li>
+        <li data-j="envelope"><span class="dot">✓</span>Open a lucky envelope</li>
+        <li data-j="powerword"><span class="dot">✓</span>Reveal your 2027 power word</li>
       </ul>
       <p class="j-done-msg" id="j-done-msg">🏆 Journey complete! You found every surprise in the box — 2027 is officially yours. 🎆</p>
     </div>
@@ -719,10 +785,78 @@
       <p class="aura-lucky" id="aura-lucky"></p>
     </div>
 
+    <h3 class="sec-title">Midnight Around the World 🌍</h3>
+    <p class="sec-sub">2027 doesn't arrive everywhere at once — it races around the planet! Tap any city to celebrate its midnight with its own fireworks. Clocks below are live, right now.</p>
+    <div class="world-grid" id="world-grid">
+      <button class="city-card" data-city="Sydney" data-tz="Australia/Sydney" data-color="#f2c14e" data-msg="Sydney Harbour is sparkling — the first big fireworks of 2027!"><span class="flag">🇦🇺</span><b>Sydney</b><span class="ctime" data-clock>--:--</span><div class="cnote">Harbour Bridge fireworks</div></button>
+      <button class="city-card" data-city="Tokyo" data-tz="Asia/Tokyo" data-color="#ff8fab" data-msg="Tokyo glows pink and gold — bells ring 108 times for luck!"><span class="flag">🇯🇵</span><b>Tokyo</b><span class="ctime" data-clock>--:--</span><div class="cnote">Temple bells &amp; neon skies</div></button>
+      <button class="city-card" data-city="Dubai" data-tz="Asia/Dubai" data-color="#ffe9a8" data-msg="Dubai lights the tallest tower on Earth in pure gold!"><span class="flag">🇦🇪</span><b>Dubai</b><span class="ctime" data-clock>--:--</span><div class="cnote">Burj Khalifa light show</div></button>
+      <button class="city-card" data-city="Mumbai" data-tz="Asia/Kolkata" data-color="#2ec4b6" data-msg="Mumbai celebrates with colour, music and a million lights!"><span class="flag">🇮🇳</span><b>Mumbai</b><span class="ctime" data-clock>--:--</span><div class="cnote">Marine Drive celebrations</div></button>
+      <button class="city-card" data-city="London" data-tz="Europe/London" data-color="#8ecae6" data-msg="London chimes Big Ben — midnight over the Thames!"><span class="flag">🇬🇧</span><b>London</b><span class="ctime" data-clock>--:--</span><div class="cnote">Big Ben &amp; the London Eye</div></button>
+      <button class="city-card" data-city="Paris" data-tz="Europe/Paris" data-color="#c77dff" data-msg="Paris sparkles violet — the Eiffel Tower is glittering for you!"><span class="flag">🇫🇷</span><b>Paris</b><span class="ctime" data-clock>--:--</span><div class="cnote">Eiffel Tower sparkle hour</div></button>
+      <button class="city-card" data-city="New York" data-tz="America/New_York" data-color="#e94560" data-msg="New York drops the crystal ball — Times Square erupts!"><span class="flag">🇺🇸</span><b>New York</b><span class="ctime" data-clock>--:--</span><div class="cnote">The famous ball drop</div></button>
+      <button class="city-card" data-city="Chicago" data-tz="America/Chicago" data-color="#7ee8dd" data-msg="Chicago lights the river teal — midnight in the Windy City!"><span class="flag">🇺🇸</span><b>Chicago</b><span class="ctime" data-clock>--:--</span><div class="cnote">Riverwalk fireworks</div></button>
+    </div>
+    <p class="world-status" id="world-status">Tap a city above — each one launches fireworks in its signature colour. 🌍🎆</p>
+
+    <h3 class="sec-title">Fireworks Symphony 🎹🎆</h3>
+    <p class="sec-sub">You are the composer now. Tap the keys to play real musical notes — every note launches a matching firework. Play all eight notes to complete the symphony! First tap <b>Play midnight chimes</b> at the top if sound is off.</p>
+    <div class="panel" style="text-align:center">
+      <div class="piano" id="piano">
+        <button class="pkey" data-note="523.25" data-color="#e94560" style="background:linear-gradient(180deg,#ff5d7a,#9c1836)"><span>🎵</span>Do<small>C</small></button>
+        <button class="pkey" data-note="587.33" data-color="#f2c14e" style="background:linear-gradient(180deg,#f7b731,#b57f12)"><span>🎵</span>Re<small>D</small></button>
+        <button class="pkey" data-note="659.25" data-color="#2ec4b6" style="background:linear-gradient(180deg,#2ec4b6,#0f766e)"><span>🎵</span>Mi<small>E</small></button>
+        <button class="pkey" data-note="698.46" data-color="#3a86ff" style="background:linear-gradient(180deg,#3a86ff,#1d4ed8)"><span>🎵</span>Fa<small>F</small></button>
+        <button class="pkey" data-note="783.99" data-color="#7b5ea7" style="background:linear-gradient(180deg,#9b7ed9,#3d2b63)"><span>🎵</span>Sol<small>G</small></button>
+        <button class="pkey" data-note="880.00" data-color="#ff8fab" style="background:linear-gradient(180deg,#ff8fab,#c2436b)"><span>🎵</span>La<small>A</small></button>
+        <button class="pkey" data-note="987.77" data-color="#8ecae6" style="background:linear-gradient(180deg,#8ecae6,#2f6f91)"><span>🎵</span>Ti<small>B</small></button>
+        <button class="pkey" data-note="1046.50" data-color="#ffe9a8" style="background:linear-gradient(180deg,#ffe9a8,#c98f16);color:#5a4300"><span>🎶</span>Do′<small>C</small></button>
+      </div>
+      <div class="row-btn"><button class="btn rose" id="symphony-play">▶️ Play the Happy New Year Melody</button></div>
+      <p class="symphony-status" id="symphony-status">0 of 8 notes played — tap a key to begin your symphony.</p>
+    </div>
+
+    <h3 class="sec-title">Shake the Magic Snow Globe 🔮❄️</h3>
+    <p class="sec-sub">A tiny winter world, trapped in glass. Tap the globe (or the button) to shake up a snowstorm — every shake reveals a new message for 2027.</p>
+    <div class="globe-stage">
+      <div class="globe" id="globe" role="button" tabindex="0" aria-label="Shake the magic snow globe">
+        <span class="tree" style="left:18%">🎄</span>
+        <span class="tree" style="right:16%;font-size:2.4rem">⛄</span>
+        <div class="globe-msg" id="globe-msg">Shake me… something magical is sleeping in the snow ✨</div>
+        <div class="snow-ground"></div>
+      </div>
+      <div class="globe-base" aria-hidden="true"></div>
+      <div class="row-btn" style="margin-top:16px"><button class="btn big" id="globe-btn">❄️ Shake the Globe</button></div>
+      <p class="world-status" id="globe-status">Every shake = a brand-new 2027 message.</p>
+    </div>
+
+    <h3 class="sec-title">Pick a Lucky Envelope 🧧</h3>
+    <p class="sec-sub">Six golden-sealed envelopes, six different fortunes for 2027. Trust your instinct — pick ONE. Choose wisely… or just choose joyfully, they're all lucky.</p>
+    <div class="envelopes" id="envelopes"></div>
+    <p class="envelope-status" id="envelope-status">Your lucky envelope is waiting… 🧧✨</p>
+
+    <h3 class="sec-title">Your 2027 Power Word ⚡</h3>
+    <p class="sec-sub">One word to carry through all 365 days. Reveal yours, live by it, and download it as a poster for your wall or phone.</p>
+    <div class="word-stage">
+      <div class="power-word" id="power-word">?</div>
+      <p class="word-meaning" id="word-meaning">Your word is hiding in the stars. One tap brings it down to Earth.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn rose big" id="word-btn">⚡ Reveal My Power Word</button>
+        <button class="btn ghost" id="word-download">⬇️ Download Poster</button>
+      </div>
+      <p class="copied" id="word-status" role="status"></p>
+    </div>
+
     <div class="finale">
       <h3>Ready for the Grand Finale? 🎇</h3>
       <p>One last button. Fifteen fireworks, a rain of confetti, a meteor shower, and every lantern in the sky — all at once, for everyone celebrating 2027.</p>
       <button class="btn rose big" id="finale-btn">🎆 Light Up the Whole Sky</button>
+      <div class="mega">
+        <h3 style="margin-top:0">👑 The ULTIMATE Celebration Mode</h3>
+        <p>For when one finale isn't enough. This triggers EVERYTHING at once — the Grand Show energy, symphony, snowstorm, meteors, lanterns, confetti cannons and the midnight bell. The most impressive button on this page.</p>
+        <button class="btn big" id="mega-btn" style="background:linear-gradient(120deg,#f2c14e,#e94560,#7b5ea7);color:#fff;border:0;box-shadow:0 16px 36px rgba(233,69,96,.45)">👑 ACTIVATE ULTIMATE CELEBRATION</button>
+        <p class="copied" id="mega-status" role="status"></p>
+      </div>
     </div>
 
     <div class="actions">
@@ -1077,7 +1211,7 @@
   }
 
   /* celebration journey tracker */
-  var jDone={}, jTotal=17, jFill=document.getElementById("j-fill"), jCount=document.getElementById("j-count"), jMsg=document.getElementById("j-done-msg"), jCelebrated=false;
+  var jDone={}, jTotal=22, jFill=document.getElementById("j-fill"), jCount=document.getElementById("j-count"), jMsg=document.getElementById("j-done-msg"), jCelebrated=false;
   function markDone(key){
     if(jDone[key]) return; jDone[key]=true;
     var li=document.querySelector('.j-list li[data-j="'+key+'"]');
@@ -1488,6 +1622,187 @@
       auraCard.classList.remove("show"); void auraCard.offsetWidth; auraCard.classList.add("show");
       show(2); markDone("aura");
     });
+  });
+
+  /* ——— SNOW & GOLD DUST CANVAS ——— */
+  (function(){
+    var scv=document.getElementById("snow"); if(!scv) return;
+    var sctx=scv.getContext("2d"), flakes=[];
+    function sSize(){ scv.width=innerWidth; scv.height=innerHeight; }
+    sSize(); addEventListener("resize",sSize);
+    var N = reduce? 0 : 90;
+    for(var i=0;i<N;i++) flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+0.6,s:Math.random()*0.7+0.25,drift:Math.random()*0.6-0.3,gold:Math.random()>0.72});
+    function snowLoop(){
+      sctx.clearRect(0,0,scv.width,scv.height);
+      flakes.forEach(function(f){
+        f.y+=f.s; f.x+=f.drift+Math.sin(f.y*0.01)*0.3;
+        if(f.y>innerHeight+6){ f.y=-6; f.x=Math.random()*innerWidth; }
+        if(f.x>innerWidth+6) f.x=-6; if(f.x<-6) f.x=innerWidth+6;
+        sctx.beginPath(); sctx.arc(f.x,f.y,f.r,0,7);
+        sctx.fillStyle=f.gold?"rgba(255,233,168,.85)":"rgba(255,255,255,.75)"; sctx.fill();
+      });
+      if(N) requestAnimationFrame(snowLoop);
+    }
+    snowLoop();
+  })();
+
+  /* ——— WORLD TOUR ——— */
+  var worldStatus=document.getElementById("world-status");
+  function updateClocks(){
+    document.querySelectorAll(".city-card").forEach(function(card){
+      var tz=card.getAttribute("data-tz"); var el=card.querySelector("[data-clock]"); if(!el) return;
+      try{ el.textContent=new Intl.DateTimeFormat("en-US",{hour:"2-digit",minute:"2-digit",hour12:true,timeZone:tz}).format(new Date()); }catch(e){ el.textContent="--:--"; }
+    });
+  }
+  updateClocks(); setInterval(updateClocks,15000);
+  document.querySelectorAll(".city-card").forEach(function(card){
+    card.addEventListener("click",function(){
+      document.querySelectorAll(".city-card").forEach(function(c){c.classList.remove("active");});
+      card.classList.add("active");
+      var color=card.getAttribute("data-color"), city=card.getAttribute("data-city"), msg=card.getAttribute("data-msg");
+      for(var k=0;k<3;k++){ (function(kk){ setTimeout(function(){ burst(innerWidth*(0.25+kk*0.25), innerHeight*0.28, color); ensureLoop(); }, kk*220); })(k); }
+      if(worldStatus) worldStatus.innerHTML="🎆 <b>"+city+" says Happy New Year!</b> "+msg;
+      markDone("world");
+    });
+  });
+
+  /* ——— FIREWORKS SYMPHONY ——— */
+  var playedNotes={}, symphonyStatus=document.getElementById("symphony-status");
+  function playNote(freq,color){
+    // ensure audio
+    if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+    if(audioCtx){ if(audioCtx.state==="suspended") audioCtx.resume(); chime(freq,0); chime(freq/2,0.05); }
+    burst(innerWidth*(0.2+Math.random()*0.6), innerHeight*0.26, color); ensureLoop();
+  }
+  document.querySelectorAll(".pkey").forEach(function(key){
+    key.addEventListener("click",function(){
+      var freq=parseFloat(key.getAttribute("data-note")), color=key.getAttribute("data-color");
+      playNote(freq,color);
+      playedNotes[freq]=true;
+      var n=Object.keys(playedNotes).length;
+      if(symphonyStatus) symphonyStatus.innerHTML = n>=8 ? "🎶 <b>Symphony complete!</b> You played all 8 notes — composer of the year!" : n+" of 8 notes played — keep composing your masterpiece.";
+      if(n>=8){ markDone("symphony"); confetti(); }
+    });
+  });
+  var melodyBtn=document.getElementById("symphony-play");
+  if(melodyBtn) melodyBtn.addEventListener("click",function(){
+    var seq=[523.25,587.33,659.25,783.99,880,783.99,659.25,587.33,523.25];
+    var cols=["#e94560","#f2c14e","#2ec4b6","#3a86ff","#ff8fab","#3a86ff","#2ec4b6","#f2c14e","#e94560"];
+    seq.forEach(function(f,i){ setTimeout(function(){ playNote(f, cols[i]); playedNotes[f]=true; var n=Object.keys(playedNotes).length; if(symphonyStatus) symphonyStatus.innerHTML=n+" of 8 notes played — beautiful! 🎶"; if(n>=8) markDone("symphony"); }, i*340); });
+    window.scrollTo({top:0,behavior: reduce?"auto":"smooth"});
+  });
+
+  /* ——— SNOW GLOBE ——— */
+  var globeMsgs=["In 2027, protect your peace like it's gold. ❄️","A surprise door opens this spring — walk through it. 🌸","Your quiet work will be loudly celebrated. 🎆","Health, laughter and one unforgettable trip await. ✈️","Someone who believes in you is about to prove it. 💛","This is the year you start before you feel ready. 🚀","Snow melts. So will every worry from last year. ☀️","Your best photo of 2027 hasn't been taken yet. 📸"];
+  var globeIdx=-1, globeEl=document.getElementById("globe"), globeMsg=document.getElementById("globe-msg"), globeStatus=document.getElementById("globe-status");
+  function shakeGlobe(){
+    if(!globeEl) return;
+    globeEl.classList.remove("shaking"); void globeEl.offsetWidth; globeEl.classList.add("shaking");
+    // snow inside globe
+    for(var i=0;i<36;i++){
+      var f=document.createElement("span"); f.className="flake"; f.textContent="❄";
+      f.style.left=(Math.random()*88+4)+"%"; f.style.fontSize=(8+Math.random()*10)+"px";
+      f.style.animationDuration=(1.1+Math.random()*1.4)+"s"; f.style.animationDelay=(Math.random()*0.4)+"s";
+      globeEl.appendChild(f); (function(node){ setTimeout(function(){ node.remove(); },3000); })(f);
+    }
+    var idx; do{ idx=Math.floor(Math.random()*globeMsgs.length); }while(idx===globeIdx); globeIdx=idx;
+    setTimeout(function(){ if(globeMsg) globeMsg.textContent=globeMsgs[idx]; if(globeStatus) globeStatus.textContent="The snow settles… and your message appears. Shake again for another!"; }, reduce?50:380);
+    markDone("globe");
+  }
+  if(globeEl){ globeEl.addEventListener("click",shakeGlobe); globeEl.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); shakeGlobe(); } }); }
+  var globeBtn=document.getElementById("globe-btn"); if(globeBtn) globeBtn.addEventListener("click",shakeGlobe);
+
+  /* ——— LUCKY ENVELOPES ——— */
+  var envFortunes=[
+    {seal:"福",title:"Great Fortune",text:"A big, joyful breakthrough is headed your way — the kind you'll celebrate with everyone you love."},
+    {seal:"禄",title:"Prosperity",text:"Money and opportunities grow in 2027. A smart decision early in the year pays off all year long."},
+    {seal:"寿",title:"Long Life & Health",text:"Strong mornings, deep sleep and energy for everything you love. Health is your wealth this year."},
+    {seal:"喜",title:"Double Happiness",text:"Two happy surprises, not one! Watch for them — one at work, one at home."},
+    {seal:"愛",title:"Love & Family",text:"The people who cheer loudest for you get even closer in 2027. Plan the reunion."},
+    {seal:"夢",title:"Dreams Come True",text:"That dream you keep almost saying out loud? 2027 is when you finally chase it — and catch it."}
+  ];
+  var envBox=document.getElementById("envelopes"), envStatus=document.getElementById("envelope-status"), envOpened=false;
+  if(envBox){
+    // shuffle display order but keep fortunes attached
+    var order=envFortunes.slice();
+    for(var oi=order.length-1;oi>0;oi--){ var oj=Math.floor(Math.random()*(oi+1)); var tmp=order[oi]; order[oi]=order[oj]; order[oj]=tmp; }
+    order.forEach(function(fort){
+      var b=document.createElement("button"); b.className="envelope"; b.setAttribute("aria-label","Pick a lucky envelope");
+      b.innerHTML='<span class="eseal">'+fort.seal+'</span><span style="font-weight:700;font-size:.82rem;letter-spacing:.08em">LUCKY<br>2027</span>';
+      b.addEventListener("click",function(){
+        if(envOpened){
+          // allow re-pick reset if clicking opened? keep simple: reset all
+          envOpened=false;
+          envBox.querySelectorAll(".envelope").forEach(function(x){ x.classList.remove("opened","dim"); x.querySelector("span:last-child").innerHTML='LUCKY<br>2027'; });
+          if(envStatus) envStatus.textContent="Envelopes reshuffled in spirit — pick again! 🧧";
+          return;
+        }
+        envOpened=true;
+        envBox.querySelectorAll(".envelope").forEach(function(x){ if(x!==b) x.classList.add("dim"); });
+        b.classList.add("opened");
+        b.querySelector("span:last-child").innerHTML='<span style="font-size:.78rem;line-height:1.3">'+fort.title+'</span>';
+        if(envStatus) envStatus.innerHTML="🧧 <b>"+fort.title+"!</b> "+fort.text+"<br><span style='font-size:.88rem'>Tap your envelope again to pick a new one.</span>";
+        confetti(); show(3); markDone("envelope");
+      });
+      envBox.appendChild(b);
+    });
+  }
+
+  /* ——— POWER WORD ——— */
+  var powerWords=[
+    {w:"BRAVE",m:"Do it scared, do it first, do it anyway. In 2027, brave isn't a feeling — it's your strategy."},
+    {w:"BLOOM",m:"You planted seeds in quiet seasons. 2027 is when everyone finally sees the garden."},
+    {w:"SHINE",m:"No more dimming to make rooms comfortable. 2027 is your year to be fully, visibly you."},
+    {w:"BUILD",m:"One brick a day beats a hundred plans. Build the skill, the savings, the life — daily."},
+    {w:"SOAR",m:"You've done the groundwork. 2027 is lift-off: bigger rooms, bolder rooms, higher views."},
+    {w:"THRIVE",m:"Not just survive — thrive. Health, joy, money and love, all growing at the same time."},
+    {w:"BEGIN",m:"Every master was once a beginner who began. Your word is the permission slip: begin now."},
+    {w:"GLOW",m:"Take such good care of yourself that you glow from the inside — and let 2027 notice."}
+  ];
+  var curWord=null, pwEl=document.getElementById("power-word"), pwMean=document.getElementById("word-meaning"), pwStatus=document.getElementById("word-status");
+  var wordBtn=document.getElementById("word-btn");
+  if(wordBtn) wordBtn.addEventListener("click",function(){
+    var pick=powerWords[Math.floor(Math.random()*powerWords.length)];
+    // avoid same word twice in a row
+    if(curWord && pick.w===curWord.w) pick=powerWords[(powerWords.indexOf(pick)+1)%powerWords.length];
+    curWord=pick;
+    if(pwEl){ pwEl.textContent=pick.w; pwEl.classList.remove("pop"); void pwEl.offsetWidth; pwEl.classList.add("pop"); }
+    if(pwMean) pwMean.textContent=pick.m;
+    if(pwStatus) pwStatus.textContent="That's your word. Screenshot it, download the poster, live it all year. ⚡";
+    show(4); markDone("powerword");
+  });
+  var wordDl=document.getElementById("word-download");
+  if(wordDl) wordDl.addEventListener("click",function(){
+    if(!curWord){ if(pwStatus) pwStatus.textContent="Reveal your power word first. 👆"; return; }
+    try{
+      var c=document.createElement("canvas"); c.width=1080; c.height=1350; var g=c.getContext("2d");
+      var grad=g.createRadialGradient(540,360,80,540,675,950); grad.addColorStop(0,"#2a3577"); grad.addColorStop(.55,"#121a4a"); grad.addColorStop(1,"#070b24");
+      g.fillStyle=grad; g.fillRect(0,0,1080,1350);
+      for(var i=0;i<160;i++){ g.fillStyle="rgba(255,255,255,"+(0.25+Math.random()*0.7)+")"; g.beginPath(); g.arc(Math.random()*1080,Math.random()*1350,Math.random()*2.4+0.6,0,7); g.fill(); }
+      g.strokeStyle="#f2c14e"; g.lineWidth=6; g.strokeRect(36,36,1008,1278);
+      g.textAlign="center"; g.fillStyle="#c9c4e8"; g.font="600 44px Verdana, sans-serif"; g.fillText("MY POWER WORD FOR",540,300);
+      g.fillStyle="#ffe9a8"; g.font="900 110px Georgia, serif"; g.fillText("2027",540,430);
+      var ygrad=g.createLinearGradient(0,560,0,760); ygrad.addColorStop(0,"#fff6d8"); ygrad.addColorStop(1,"#f2c14e");
+      g.fillStyle=ygrad; g.font="900 150px Georgia, serif"; g.fillText(curWord.w,540,730);
+      g.fillStyle="#e8e4ff"; g.font="40px Verdana, sans-serif"; wrapText(g, curWord.m, 540, 860, 860, 58);
+      g.fillStyle="#ffb3c2"; g.font="italic 600 42px Georgia, serif"; g.fillText("— Live it every day",540,1220);
+      var a=document.createElement("a"); a.download="my-2027-power-word.png"; a.href=c.toDataURL("image/png"); a.click();
+      if(pwStatus) pwStatus.textContent="Poster downloaded — put it where 2027 can see it! ⚡";
+    }catch(e){ if(pwStatus) pwStatus.textContent="Download isn't available here — screenshot your word above instead. 💛"; }
+  });
+
+  /* ——— ULTIMATE CELEBRATION MODE ——— */
+  var megaBtn=document.getElementById("mega-btn"), megaStatus=document.getElementById("mega-status");
+  if(megaBtn) megaBtn.addEventListener("click",function(){
+    var glow=document.getElementById("screen-glow"); if(glow){ glow.classList.remove("on"); void glow.offsetWidth; glow.classList.add("on"); }
+    cinematicBurst(); confetti(); setTimeout(confetti,500); setTimeout(confetti,1100);
+    show(reduce?4:14);
+    for(var i=0;i<7;i++){ (function(k){ setTimeout(shootingStar,k*260); })(i); }
+    releaseLantern(true,"ULTIMATE 2027! 👑"); setTimeout(function(){ releaseLantern(true); },450); setTimeout(function(){ releaseLantern(true); },900);
+    shakeGlobe();
+    if(megaStatus) megaStatus.textContent="👑 ULTIMATE MODE ACTIVATED! The whole sky is celebrating YOU and everyone you love. Happy New Year 2027!";
+    window.scrollTo({top:0,behavior: reduce?"auto":"smooth"});
+    setTimeout(function(){ if(megaStatus) megaStatus.textContent=""; },6000);
   });
 
   /* copy helpers */
