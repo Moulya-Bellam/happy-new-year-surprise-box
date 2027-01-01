@@ -47,7 +47,7 @@
   .balloon::before{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:5px solid transparent;border-top:7px solid var(--bc,#e94560);border-bottom:0}
   .balloon::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);width:1.5px;height:64px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.65) 0 5px,rgba(255,255,255,.25) 5px 10px)}
   .balloon.big{width:76px;height:96px}
-  .balloon .bwish{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;font-family:"Caveat",cursive;font-size:1.15rem;color:var(--gold2);text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .balloon .bwish{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:min(300px,72vw);white-space:normal;text-align:center;line-height:1.25;font-family:"Caveat",cursive;font-size:1.15rem;color:var(--gold2);text-shadow:0 2px 10px rgba(0,0,0,.7)}
   /* poppable wish balloons */
   .balloon-row{display:flex;justify-content:center;gap:clamp(10px,4vw,34px);flex-wrap:wrap;margin:8px auto 4px}
   .pop-balloon{position:relative;background:none;border:0;cursor:pointer;padding:26px 6px 0;min-height:0;-webkit-tap-highlight-color:transparent}
@@ -66,8 +66,22 @@
   /* MOULYA written in the stars */
   .moulya-sky{max-width:780px;margin:26px auto 2px;text-align:center;padding:6px 4px 0}
   .moulya-sky svg{width:100%;height:auto;display:block;overflow:visible}
-  .moulya-sky .name-line{stroke:rgba(242,193,78,.42);stroke-width:1.6;stroke-dasharray:3 7;stroke-linecap:round;fill:none}
-  .moulya-star{fill:#ffe9a8;filter:drop-shadow(0 0 7px rgba(242,193,78,.95));animation:twinkle var(--d,2.8s) ease-in-out infinite alternate}
+  .moulya-sky .name-line{stroke:rgba(255,233,168,.75);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 5px rgba(242,193,78,.65))}
+  .moulya-star{fill:#ffe9a8;filter:drop-shadow(0 0 7px rgba(242,193,78,.95));animation:twinkle var(--d,2.8s) ease-in-out infinite alternate;transition:opacity .3s ease}
+  .moulya-star.waiting{opacity:.18;animation:none}
+  .moulya-star.lit{animation:starpop .45s ease,twinkle var(--d,2.8s) ease-in-out .45s infinite alternate}
+  @keyframes starpop{0%{transform:scale(.3)}55%{transform:scale(1.9)}100%{transform:scale(1)}}
+  .typed-sky{min-height:34px;text-align:center;font-family:"Caveat",cursive;font-size:1.45rem;color:var(--gold2);margin:8px auto 0;max-width:640px;text-shadow:0 2px 12px rgba(0,0,0,.65);padding:0 12px}
+  .typed-sky .caret,.wish-typer-msg .caret,.balloon-wish-msg .caret{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:2px;vertical-align:-2px;animation:caretblink .75s steps(1) infinite}
+  @keyframes caretblink{50%{opacity:0}}
+  .wish-typer{max-width:560px;margin:22px auto 0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:20px 18px;text-align:center}
+  .wish-typer h4{font-family:"Playfair Display",serif;color:#fff;font-size:1.25rem;margin:0 0 6px}
+  .wish-typer p{color:var(--muted);margin:0 0 14px;line-height:1.55;font-size:.96rem}
+  .wish-typer-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .wish-typer input{flex:1 1 260px;max-width:360px;background:rgba(7,11,36,.65);border:1px solid var(--line);border-radius:999px;padding:12px 18px;color:#fff;font-family:inherit;font-size:1rem;outline:none}
+  .wish-typer input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.22)}
+  .wish-typer input::placeholder{color:var(--muted)}
+  .wish-typer-msg{margin:16px auto 0;min-height:30px;font-family:"Caveat",cursive;font-size:1.4rem;color:var(--gold2);line-height:1.45}
   .moulya-star.core{fill:#fff}
   .moulya-caption{font-family:"Caveat",cursive;font-size:1.55rem;color:var(--gold2);margin:2px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
   .moulya-sky.flare svg{animation:nameflare 2.6s ease}
@@ -230,10 +244,12 @@
   </div>
 
   <div class="sky-bar">
+    <button class="chip-btn" id="connect-stars-btn">✨ Connect the Stars</button>
     <button class="chip-btn" id="sky-fw">🎆 Fireworks in the sky</button>
     <button class="chip-btn" id="lantern-btn">🏮 Release a lantern</button>
     <button class="chip-btn" id="balloon-btn">🎈 Send a balloon wish</button>
   </div>
+  <p class="typed-sky" id="sky-typed" role="status" aria-live="polite"></p>
   <p class="sky-tip">Psst — this sky is alive. Tap or click anywhere on the night sky and watch what happens. ✨</p>
 
   <section class="stage">
@@ -312,6 +328,16 @@
     </div>
     <p class="balloon-wish-msg" id="balloon-wish-msg" role="status">A wish is hiding in every balloon — pop one! 🎈</p>
 
+    <div class="wish-typer">
+      <h4>Type a Wish — Send It by Balloon 🎈</h4>
+      <p>Type any wish for 2027 below, and a balloon will carry it up into the starry sky while it types itself out, letter by letter.</p>
+      <div class="wish-typer-row">
+        <input type="text" id="wish-input" maxlength="90" placeholder="Type your 2027 wish here…" aria-label="Type your 2027 wish">
+        <button class="btn rose" id="wish-send" type="button">🎈 Release My Wish</button>
+      </div>
+      <p class="wish-typer-msg" id="typed-wish-msg" role="status" aria-live="polite"></p>
+    </div>
+
     <div class="finale">
       <h3>Ready for the Grand Finale? 🎇</h3>
       <p>One last gift from the box: the whole sky, lit up at once — fireworks, confetti, and lanterns rising together for everyone.</p>
@@ -380,6 +406,7 @@
     }
     return groups;
   }
+  var nameLines=[], nameStarEls=[];
   (function buildMoulyaSky(){
     var svg=document.getElementById("moulya-svg"); if(!svg) return;
     var NS="http://www.w3.org/2000/svg";
@@ -388,23 +415,83 @@
     groups.forEach(function(g){
       var line=document.createElementNS(NS,"polyline"); line.setAttribute("class","name-line");
       line.setAttribute("points", g.map(function(p){return p.x.toFixed(1)+","+p.y.toFixed(1);}).join(" "));
-      svg.appendChild(line);
+      svg.appendChild(line); nameLines.push(line);
+      var lineStars=[];
       g.forEach(function(p){
         var c=document.createElementNS(NS,"circle");
         c.setAttribute("cx",p.x.toFixed(1)); c.setAttribute("cy",p.y.toFixed(1));
         c.setAttribute("r", p.core?4.6:2.9); c.setAttribute("class","moulya-star"+(p.core?" core":""));
+        c.style.transformOrigin=p.x.toFixed(1)+"px "+p.y.toFixed(1)+"px";
         c.style.animationDelay=((idx%17)*0.22).toFixed(2)+"s";
         c.style.setProperty("--d",(2.2+(idx%9)*0.28).toFixed(2)+"s");
-        svg.appendChild(c); idx++;
+        svg.appendChild(c); lineStars.push(c); idx++;
       });
+      nameStarEls.push(lineStars);
     });
   })();
+  /* Stars Connection — draw the golden lines star-to-star, lighting each
+     star as the connection reaches it, until MOULYA is fully connected */
+  var connecting=false;
+  function connectStars(){
+    if(connecting || !nameLines.length) return;
+    if(reduce){ return; }
+    connecting=true;
+    var totalDelay=0;
+    nameLines.forEach(function(line, li){
+      var stars=nameStarEls[li]||[];
+      var len=300;
+      try{ len=line.getTotalLength(); }catch(err){}
+      if(!len || !isFinite(len)) len=300;
+      var dur=Math.max(350, Math.min(1400, len*2.4));
+      /* reset this line and its stars */
+      stars.forEach(function(c){ c.classList.remove("lit"); c.classList.add("waiting"); });
+      line.style.strokeDasharray=len+" "+len;
+      line.style.strokeDashoffset=len;
+      line.style.transition="none";
+      (function(line2, stars2, len2, dur2, delay){
+        setTimeout(function(){
+          line2.style.transition="stroke-dashoffset "+dur2+"ms linear";
+          line2.style.strokeDashoffset="0";
+          stars2.forEach(function(c, si){
+            setTimeout(function(){ c.classList.remove("waiting"); c.classList.add("lit"); }, stars2.length>1 ? (dur2*si/(stars2.length-1)) : 0);
+          });
+          setTimeout(function(){
+            line2.style.transition="none"; line2.style.strokeDasharray="3 7"; line2.style.strokeDashoffset="0";
+            if(li===nameLines.length-1){ connecting=false; try{ flareName(); }catch(err){} }
+          }, dur2+80);
+        }, delay);
+      })(line, stars, len, dur, totalDelay);
+      totalDelay+=dur*0.82;
+    });
+    /* safety: never leave the name half-connected */
+    setTimeout(function(){ connecting=false; nameLines.forEach(function(l){ l.style.strokeDasharray="3 7"; l.style.strokeDashoffset="0"; }); nameStarEls.forEach(function(g){ g.forEach(function(c){ c.classList.remove("waiting"); }); }); }, totalDelay+4000);
+  }
   var moulyaSky=document.querySelector(".moulya-sky");
   function flareName(){
     if(!moulyaSky) return;
     moulyaSky.classList.remove("flare"); void moulyaSky.offsetWidth;
     moulyaSky.classList.add("flare");
     setTimeout(function(){ moulyaSky.classList.remove("flare"); },2700);
+  }
+  var connectBtn=document.getElementById("connect-stars-btn");
+  if(connectBtn) connectBtn.addEventListener("click",function(){ connectStars(); });
+  setTimeout(function(){ try{ connectStars(); }catch(err){} },700);
+
+  /* Typewriter — a wish types itself out letter by letter */
+  var typeTimers={};
+  function typeWish(el, text, speed){
+    if(!el) return;
+    var key=el.id||"wish";
+    if(typeTimers[key]){ clearInterval(typeTimers[key]); delete typeTimers[key]; }
+    if(reduce){ el.textContent=text; return; }
+    var i=0; el.textContent="";
+    var caret=document.createElement("span"); caret.className="caret"; el.appendChild(caret);
+    typeTimers[key]=setInterval(function(){
+      i++;
+      el.textContent=text.slice(0,i);
+      el.appendChild(caret);
+      if(i>=text.length){ clearInterval(typeTimers[key]); delete typeTimers[key]; setTimeout(function(){ if(caret.parentNode) caret.remove(); },1600); }
+    }, speed||34);
   }
 
   /* shooting stars */
@@ -448,9 +535,26 @@
     setTimeout(function(){ b.remove(); }, 30000);
   }
   if(!reduce){ for(var bi=0;bi<2;bi++){ (function(k){ setTimeout(function(){ releaseBalloon(false); }, k*6000+3000); })(bi); } }
+  var skyTyped=document.getElementById("sky-typed");
   document.getElementById("balloon-btn").addEventListener("click",function(){
-    releaseBalloon(true, BALLOON_WISHES[Math.floor(Math.random()*BALLOON_WISHES.length)]);
+    var w=BALLOON_WISHES[Math.floor(Math.random()*BALLOON_WISHES.length)];
+    releaseBalloon(true, w);
+    typeWish(skyTyped, "🎈 From the balloon: a wish for "+w+" — floating up to the stars for 2027…", 30);
   });
+
+  /* Type your own wish — it floats up on a balloon and types out below */
+  var wishInput=document.getElementById("wish-input"), wishSend=document.getElementById("wish-send"), typedWishMsg=document.getElementById("typed-wish-msg");
+  function sendTypedWish(){
+    var text=(wishInput.value||"").trim();
+    if(!text) text="Health, joy and bright new beginnings for everyone in 2027 ✨";
+    releaseBalloon(true, text);
+    setTimeout(function(){ releaseBalloon(false); },450);
+    typeWish(typedWishMsg, "🎈 Your balloon is rising… carrying your wish: “"+text+"”", 34);
+    try{ burst(innerWidth/2, Math.max(innerHeight*0.32,80)); ensureLoop(); }catch(err){}
+    try{ connectStars(); }catch(err){}
+  }
+  if(wishSend) wishSend.addEventListener("click",sendTypedWish);
+  if(wishInput) wishInput.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); sendTypedWish(); } });
 
   /* poppable wish balloons */
   var balloonMsg=document.getElementById("balloon-wish-msg");
@@ -459,7 +563,7 @@
     popBalloons[pb2].addEventListener("click",function(){
       var wasPopped=this.classList.contains("popped");
       this.classList.add("popped");
-      balloonMsg.textContent=this.getAttribute("data-wish");
+      typeWish(balloonMsg, this.getAttribute("data-wish"), 26);
       balloonMsg.classList.remove("pop-in"); void balloonMsg.offsetWidth; balloonMsg.classList.add("pop-in");
       if(!wasPopped){
         var r=this.getBoundingClientRect();
@@ -592,7 +696,7 @@
     reveal.classList.add("show");
     try{ confetti(); show(reduce?2:7); }catch(err){}
     try{ releaseLantern(true,"Happy New Year! 🎉"); releaseBalloon(true,"Happy New Year! 🎉"); setTimeout(function(){ releaseBalloon(true,"2027 ✨"); },600); }catch(err){}
-    try{ cinematicBurst(); flareName(); }catch(err){}
+    try{ cinematicBurst(); flareName(); connectStars(); typeWish(skyTyped, "🎈 From the balloon: Happy New Year 2027 — may every wish come true, one star at a time…", 30); }catch(err){}
     setTimeout(function(){ try{ reveal.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); }catch(err){} },450);
   }
   function openBox(){
