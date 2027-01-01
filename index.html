@@ -71,7 +71,7 @@
   @keyframes swapin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .hand{font-family:"Caveat",cursive;font-size:1.5rem;color:var(--gold2)}
   /* gift box */
-  .box-zone{margin:30px auto 8px;width:min(360px,88vw);position:relative;perspective:800px}
+  .box-zone{margin:30px auto 8px;width:min(360px,88vw);position:relative;perspective:800px;cursor:pointer}
   .rays{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:430px;height:430px;max-width:92vw;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,193,78,.10) 0deg 9deg,transparent 9deg 24deg);-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 68%);mask-image:radial-gradient(circle,#000 0%,transparent 68%);animation:spin 40s linear infinite;pointer-events:none}
   @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
   .orbit{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:320px;height:320px;max-width:88vw;aspect-ratio:1;border:1px dashed rgba(242,193,78,.35);border-radius:50%;animation:spin2 18s linear infinite;pointer-events:none}
@@ -80,8 +80,8 @@
   .orbit i:nth-child(1){top:-4px;left:50%}
   .orbit i:nth-child(2){bottom:12%;right:4%;background:#ff8fab}
   .orbit i:nth-child(3){bottom:12%;left:4%;background:#7ee8dd}
-  .glow{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:300px;height:56px;border-radius:50%;background:radial-gradient(ellipse,rgba(242,193,78,.45),transparent 70%);filter:blur(4px)}
-  button.box{background:none;border:0;cursor:pointer;width:100%;padding:10px 6px 0;display:block;-webkit-tap-highlight-color:transparent}
+  .glow{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:300px;height:56px;border-radius:50%;background:radial-gradient(ellipse,rgba(242,193,78,.45),transparent 70%);filter:blur(4px);pointer-events:none;z-index:0}
+  button.box{background:none;border:0;cursor:pointer;width:100%;padding:10px 6px 0;display:block;-webkit-tap-highlight-color:transparent;position:relative;z-index:3;touch-action:manipulation}
   button.box:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:16px}
   .gift{position:relative;width:230px;height:250px;margin:0 auto;animation:bob 3.2s ease-in-out infinite;transition:transform .25s ease;transform-style:preserve-3d}
   @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-9px}}
@@ -104,8 +104,8 @@
   .opened .orbit,.opened .rays{opacity:.35}
   .tag{position:absolute;right:-8px;top:118px;transform:rotate(10deg);background:var(--gold2);color:#5a4300;font-family:"Caveat",cursive;font-size:1.15rem;padding:4px 12px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.3);z-index:6}
   .sparkle{position:absolute;color:var(--gold2);font-size:1.1rem;animation:twinkle 2.2s ease-in-out infinite alternate;pointer-events:none;z-index:6}
-  .tap-hint{margin-top:16px;display:inline-block;background:var(--gold);color:#3a2a00;font-weight:700;padding:12px 26px;border-radius:999px;font-size:1rem;box-shadow:0 8px 22px rgba(242,193,78,.35);animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .tap-hint{margin-top:16px;display:inline-block;background:var(--gold);color:#3a2a00;font-weight:700;padding:12px 26px;border-radius:999px;font-size:1rem;box-shadow:0 8px 22px rgba(242,193,78,.35);animation:pulse 1.8s ease-in-out infinite;border:0;font-family:inherit;cursor:pointer;position:relative;z-index:3;touch-action:manipulation}
+  @keyframes pulse{0%,100%{box-shadow:0 8px 22px rgba(242,193,78,.35)}50%{box-shadow:0 10px 34px rgba(242,193,78,.75)}}
   .tap-hint.hide{display:none}
   /* confetti pieces */
   .confetti{position:fixed;top:-4vh;z-index:6;pointer-events:none;border-radius:2px;animation:fall linear forwards}
@@ -453,7 +453,7 @@
       <div class="rays" aria-hidden="true"></div>
       <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="glow" aria-hidden="true"></div>
-      <button class="box" id="box-btn" aria-label="Open the surprise gift box">
+      <button type="button" class="box" id="box-btn" aria-label="Open the surprise gift box">
         <div class="gift" id="gift">
           <div class="beam" aria-hidden="true"></div>
           <div class="bow" aria-hidden="true">
@@ -469,7 +469,7 @@
           <span class="sparkle" style="right:-18px;top:150px;animation-delay:.3s">✧</span>
         </div>
       </button>
-      <div><span class="tap-hint" id="tap-hint">🎁 Tap the box to open your surprise</span></div>
+      <div><button type="button" class="tap-hint" id="tap-hint">🎁 Tap the box to open your surprise</button></div>
     </div>
   </section>
 
@@ -1058,27 +1058,36 @@
     }
   });
 
-  /* open the box */
-  var opened=false, btn=document.getElementById("box-btn"), reveal=document.getElementById("reveal"), hint=document.getElementById("tap-hint");
-  btn.addEventListener("click",function(){
-    if(opened) return; opened=true;
+  /* open the box — the box, the gold "tap" pill, and anywhere in the box
+     zone all open it, so no tap on or around the gift can land on a dead spot */
+  var opened=false, opening=false, btn=document.getElementById("box-btn"), reveal=document.getElementById("reveal"), hint=document.getElementById("tap-hint");
+  function openBox(){
+    if(opened||opening) return; opening=true;
     gift.style.transform="";
     gift.classList.add("shaking");
+    hint.textContent="✨ Opening your surprise…";
     setTimeout(function(){
+      opened=true; opening=false;
       gift.classList.remove("shaking");
       zone.classList.add("opened");
       hint.classList.add("hide");
       btn.setAttribute("aria-label","The surprise box is open");
-      confetti(); show(reduce?2:7);
-      releaseLantern(true,"Happy New Year! 🎉");
+      /* reveal the surprise FIRST — the celebration effects below are
+         decoration, and a failure in any of them must never block it */
       reveal.classList.add("show");
-      cinematicBurst(); markDone("open");
-      setTimeout(function(){ reveal.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); },450);
-    }, reduce? 60 : 1150);
-  });
+      try{ confetti(); show(reduce?2:7); }catch(err){}
+      try{ releaseLantern(true,"Happy New Year! 🎉"); }catch(err){}
+      try{ cinematicBurst(); markDone("open"); }catch(err){}
+      setTimeout(function(){ try{ reveal.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); }catch(err){} },450);
+    }, reduce? 60 : 800);
+  }
+  btn.addEventListener("click",openBox);
+  hint.addEventListener("click",openBox);
+  zone.addEventListener("click",openBox);
 
   document.getElementById("replay").addEventListener("click",function(){
-    opened=false; zone.classList.remove("opened"); reveal.classList.remove("show"); hint.classList.remove("hide");
+    opened=false; opening=false; zone.classList.remove("opened"); reveal.classList.remove("show"); hint.classList.remove("hide");
+    hint.textContent="🎁 Tap the box to open your surprise";
     window.scrollTo({top:0,behavior: reduce?"auto":"smooth"});
   });
   document.getElementById("more-fw").addEventListener("click",function(){ show(5); });
